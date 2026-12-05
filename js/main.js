@@ -287,9 +287,18 @@
     update();
   });
 
-  /* Vídeo: respeita quem prefere menos movimento */
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $$('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  /* Vídeos: só tocam quando aparecem na tela; respeita quem prefere menos movimento */
+  var vids = $$('video[data-autoplay]');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    vids.forEach(function (v) { v.controls = true; });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.4 });
+    vids.forEach(function (v) { io.observe(v); });
   }
 
   $('#ano').textContent = new Date().getFullYear();
