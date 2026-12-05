@@ -8,129 +8,100 @@
 <style>
 .opt-bar{background:#fff;border-top:1.5px solid #000;border-bottom:1.5px solid #000;padding:14px 0;font-size:15px}
 .opt-bar b{display:inline-block;background:#000;color:var(--lime);border-radius:99px;padding:4px 14px;margin-right:10px;font-weight:600}
-.opt-gap{height:56px}
-.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;font-weight:500}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:500;border-top:1.5px solid #000;padding-top:20px}
 .facts li{display:flex;align-items:center;gap:9px}
-.facts li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--lime)}
-
-/* A — vídeo em largura total */
-.ha{position:relative;isolation:isolate;color:#fff;background:#000;min-height:min(720px,88vh);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.ha video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.ha::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%)}
-.ha__in{padding:120px 0 44px}
-.ha h1{font-size:clamp(40px,6vw,78px);max-width:13ch;margin-bottom:20px}
-.ha mark{background:var(--lime);color:#000}
-.ha .lead{color:#e6e6e6;margin-bottom:28px}
-.ha .eyebrow::before{background:var(--lime)}
-.ha .actions{display:flex;flex-wrap:wrap;gap:12px}
-.ha__facts{border-top:1px solid rgba(255,255,255,.25);padding:18px 0 22px}
-
-/* B — texto + mosaico de vídeos */
-.hb{padding:48px 0 56px;overflow:hidden}
-.hb__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.facts li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--violet)}
+.hb{padding:44px 0 64px;overflow:hidden}
+.hb__grid{display:grid;grid-template-columns:1fr 1.12fr;gap:44px;align-items:stretch}
+.hb__text{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
 .hb h1{font-size:clamp(38px,5vw,62px);margin-bottom:22px}
-.hb .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:28px 0 30px}
-.hb .facts{flex-direction:column;gap:10px;border-top:1.5px solid #000;padding-top:22px}
-.hb .facts li::before{background:var(--violet)}
-.hb__mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
-.hb__mosaic figure{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:9/16;background:#000}
-.hb__mosaic figure:nth-child(2){transform:translateY(34px)}
-.hb__mosaic figure:nth-child(3){transform:translateY(-22px)}
-.hb__mosaic video{width:100%;height:100%;object-fit:cover;display:block}
-.hb__mosaic figcaption{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600}
+.hb .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+.mc{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#000;min-height:0;min-width:0}
+.mc video,.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mc figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#fff;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* C — foto em largura total + cartão de orçamento */
-.hc{position:relative;isolation:isolate;color:#fff;background:#000;overflow:hidden}
-.hc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.5) 55%,rgba(0,0,0,.35))}
-.hc__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:84px 0}
-.hc h1{font-size:clamp(38px,5.2vw,66px);margin-bottom:20px}
-.hc mark{background:var(--lime);color:#000}
-.hc .lead{color:#e6e6e6;margin-bottom:26px}
-.hc .eyebrow::before{background:var(--lime)}
-.hc__card{background:#fff;color:#000;border-radius:26px;padding:26px}
-.hc__card h2{font-size:26px;margin-bottom:4px}
-.hc__card p{font-size:15px;color:#555;margin-bottom:16px}
-.hc__opts{display:grid;gap:8px;margin-bottom:16px}
-.hc__opts a{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid #dcddd8;border-radius:16px;padding:14px 16px;font-weight:600;font-size:16px;transition:background .18s,border-color .18s}
-.hc__opts a:hover{background:var(--lime);border-color:#000}
-.hc__opts svg{width:18px;height:18px;flex:none}
-.hc__alt{display:block;text-align:center;font-size:15px;font-weight:600;color:var(--violet)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px;min-height:560px;grid-template-areas:"a a b c" "a a b d" "e f f d"}
+.bento .a{grid-area:a}.bento .b{grid-area:b}.bento .c{grid-area:c}.bento .d{grid-area:d}.bento .e{grid-area:e}.bento .f{grid-area:f}
+
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:580px}
+.cols>div{display:flex;flex-direction:column;gap:10px;min-height:0}
+.cols .g3{flex:3}.cols .g2{flex:2}
+
+.hb__top{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:end;margin-bottom:34px}
+.hb--stack h1{margin-bottom:0}
+.hb--stack .actions{margin-top:22px}
+.strip6{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.7fr 1fr 1.7fr;gap:10px;height:340px}
+.hb--stack .facts{flex-direction:row;flex-wrap:wrap;gap:10px 28px;border-top:0;margin-top:22px;padding-top:0}
 
 @media(max-width:860px){
-  .hb__grid,.hc__grid{grid-template-columns:1fr;gap:32px}
-  .hc__grid{padding:48px 0}
-  .ha__in{padding-top:160px}
-  .ha::before{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.25) 100%)}
-  .ha .btn,.hb .btn{flex:1 1 100%}
+  .hb{padding:32px 0 44px}
+  .mc figcaption{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:5px 9px;font-size:11.5px}
+  .hb__grid,.hb__top{grid-template-columns:1fr;gap:28px}
+  .hb .btn{flex:1 1 100%}
+  .bento{min-height:0;height:520px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);grid-template-areas:"a a b" "a a b" "c d e" "f f e"}
+  .bento .e{grid-area:d}.bento .d{grid-area:e}
+  .cols{min-height:0;height:470px}
+  .strip6{height:auto;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px}
+  .strip6 .mc{grid-column:span 1;grid-row:span 1}
+  .strip6 .mc.w{grid-column:span 2}
+  .strip6 .mc:not(.w){grid-column:span 2}
+  .strip6 .mc:nth-child(2),.strip6 .mc:nth-child(3),.strip6 .mc:nth-child(5){grid-row:span 1}
+  .hb--stack .facts{flex-direction:column}
 }
 </style>
 </head>
 <body>
-
-<div class="opt-bar"><div class="wrap"><b>Opção A</b>Vídeo do salão em largura total, texto por cima</div></div>
-<section class="ha">
-  <video autoplay muted loop playsinline poster="assets/video/gr8fit-poster.webp" src="assets/video/salao.mp4"></video>
-  <div class="wrap ha__in">
-    <p class="eyebrow">De donos de academia para donos de academia</p>
-    <h1>Tudo para equipar a sua academia, <mark>do piso à catraca</mark></h1>
-    <p class="lead">Temos a nossa própria academia e vendemos o que usamos nela. Você conta o seu projeto e recebe a proposta no WhatsApp.</p>
-    <div class="actions">
-      <a href="#" class="btn btn--lime">Pedir orçamento</a>
-      <a href="#" class="btn btn--outline-light">Ver catálogo</a>
-    </div>
-  </div>
-  <div class="ha__facts"><div class="wrap">
-    <ul class="facts"><li>Pronta entrega e importação direto da fábrica</li><li>À vista, boleto ou cartão</li><li>Envio para todo o Brasil</li></ul>
-  </div></div>
-</section>
-
-<div class="opt-gap"></div>
-<div class="opt-bar"><div class="wrap"><b>Opção B</b>Fundo claro, texto de um lado e três vídeos dos equipamentos do outro</div></div>
+<div class="opt-bar"><div class="wrap"><b>Variação B1</b>Mosaico em blocos: quadrado grande, verticais e um vídeo largo</div></div>
 <section class="hb">
   <div class="wrap hb__grid">
-    <div>
-      <p class="eyebrow">De donos de academia para donos de academia</p>
+    <div class="hb__text"><div><p class="eyebrow">De donos de academia para donos de academia</p>
       <h1>Tudo para equipar a sua academia, <mark>do piso à catraca</mark></h1>
       <p class="lead">Temos a nossa própria academia e vendemos o que usamos nela. Você conta o seu projeto e recebe a proposta no WhatsApp.</p>
       <div class="actions">
         <a href="#" class="btn btn--lime">Pedir orçamento</a>
         <a href="#" class="icon-link"><span class="go go--dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ver catálogo</a>
-      </div>
+      </div></div>
       <ul class="facts"><li>Pronta entrega e importação direto da fábrica</li><li>À vista, boleto ou cartão</li><li>Envio para todo o Brasil</li></ul>
     </div>
-    <div class="hb__mosaic">
-      <figure><video autoplay muted loop playsinline poster="assets/video/take-articulada.webp" src="assets/video/take-articulada.mp4"></video><figcaption>Musculação</figcaption></figure>
-      <figure><video autoplay muted loop playsinline poster="assets/video/take-esteira.webp" src="assets/video/take-esteira.mp4"></video><figcaption>Cardio</figcaption></figure>
-      <figure><video autoplay muted loop playsinline poster="assets/video/take-catraca.webp" src="assets/video/take-catraca.mp4"></video><figcaption>Estrutura</figcaption></figure>
-    </div>
+    <div class="bento"><figure class="mc a"><video muted loop playsinline preload="none" poster="assets/video/take-articulada.webp" src="assets/video/take-articulada.mp4"></video><figcaption>Musculação</figcaption></figure><figure class="mc b"><video muted loop playsinline preload="none" poster="assets/video/take-esteira.webp" src="assets/video/take-esteira.mp4"></video><figcaption>Cardio</figcaption></figure><figure class="mc c"><img src="assets/img/pesos-50kg.webp" alt="" loading="lazy"><figcaption>Pesos livres</figcaption></figure><figure class="mc d"><video muted loop playsinline preload="none" poster="assets/video/take-catraca.webp" src="assets/video/take-catraca.mp4"></video><figcaption>Catracas</figcaption></figure><figure class="mc e"><img src="assets/img/fit-piso.webp" alt="" loading="lazy"><figcaption>Pisos</figcaption></figure><figure class="mc f"><video muted loop playsinline preload="none" poster="assets/video/armario.webp" src="assets/video/armario.mp4"></video><figcaption>Armários inteligentes</figcaption></figure></div>
   </div>
 </section>
-
-<div class="opt-gap"></div>
-<div class="opt-bar"><div class="wrap"><b>Opção C</b>Foto em largura total com o orçamento já começando no topo</div></div>
-<section class="hc">
-  <img src="assets/img/hero-salao.webp" alt="">
-  <div class="wrap hc__grid">
-    <div>
-      <p class="eyebrow">De donos de academia para donos de academia</p>
+<div class="opt-bar"><div class="wrap"><b>Variação B2</b>Três colunas desencontradas, alinhadas em cima e embaixo</div></div>
+<section class="hb">
+  <div class="wrap hb__grid">
+    <div class="hb__text"><div><p class="eyebrow">De donos de academia para donos de academia</p>
       <h1>Tudo para equipar a sua academia, <mark>do piso à catraca</mark></h1>
-      <p class="lead">Temos a nossa própria academia e vendemos o que usamos nela.</p>
+      <p class="lead">Temos a nossa própria academia e vendemos o que usamos nela. Você conta o seu projeto e recebe a proposta no WhatsApp.</p>
+      <div class="actions">
+        <a href="#" class="btn btn--lime">Pedir orçamento</a>
+        <a href="#" class="icon-link"><span class="go go--dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ver catálogo</a>
+      </div></div>
       <ul class="facts"><li>Pronta entrega e importação direto da fábrica</li><li>À vista, boleto ou cartão</li><li>Envio para todo o Brasil</li></ul>
     </div>
-    <div class="hc__card">
-      <h2>Qual é o seu projeto?</h2>
-      <p>Escolha uma opção e receba a proposta no WhatsApp.</p>
-      <div class="hc__opts">
-        <a href="#">Montar academia completa<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#">Ampliar ou renovar a academia<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#">Comprar alguns equipamentos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#">Ainda estou pesquisando<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <a href="#" class="hc__alt">Ou veja o catálogo</a>
+    <div class="cols">
+      <div><figure class="mc g3"><video muted loop playsinline preload="none" poster="assets/video/take-rack-halteres.webp" src="assets/video/take-rack-halteres.mp4"></video><figcaption>Pesos livres</figcaption></figure><figure class="mc g2"><img src="assets/img/fit-piso.webp" alt="" loading="lazy"><figcaption>Pisos</figcaption></figure></div><div><figure class="mc g2"><img src="assets/img/mus-estacoes.webp" alt="" loading="lazy"><figcaption>Musculação</figcaption></figure><figure class="mc g3"><video muted loop playsinline preload="none" poster="assets/video/take-esteira.webp" src="assets/video/take-esteira.mp4"></video><figcaption>Cardio</figcaption></figure></div><div><figure class="mc g3"><video muted loop playsinline preload="none" poster="assets/video/take-catraca.webp" src="assets/video/take-catraca.mp4"></video><figcaption>Catracas</figcaption></figure><figure class="mc g2"><video muted loop playsinline preload="none" poster="assets/video/take-armario-facial.webp" src="assets/video/take-armario-facial.mp4"></video><figcaption>Armários</figcaption></figure></div>
     </div>
   </div>
 </section>
-<div class="opt-gap"></div>
+<div class="opt-bar"><div class="wrap"><b>Variação B3</b>Texto em cima e uma faixa de mídias na largura toda embaixo</div></div>
+<section class="hb hb--stack">
+  <div class="wrap">
+    <div class="hb__top">
+      <div><p class="eyebrow">De donos de academia para donos de academia</p>
+      <h1>Tudo para equipar a sua academia, <mark>do piso à catraca</mark></h1></div>
+      <div><p class="lead">Temos a nossa própria academia e vendemos o que usamos nela. Você conta o seu projeto e recebe a proposta no WhatsApp.</p>
+      <div class="actions">
+        <a href="#" class="btn btn--lime">Pedir orçamento</a>
+        <a href="#" class="icon-link"><span class="go go--dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ver catálogo</a>
+      </div></div>
+    </div>
+    <div class="strip6"><figure class="mc w"><video muted loop playsinline preload="none" poster="assets/video/equipamentos.webp" src="assets/video/equipamentos.mp4"></video><figcaption>Musculação</figcaption></figure><figure class="mc "><video muted loop playsinline preload="none" poster="assets/video/take-halteres.webp" src="assets/video/take-halteres.mp4"></video><figcaption>Pesos livres</figcaption></figure><figure class="mc "><video muted loop playsinline preload="none" poster="assets/video/take-esteira.webp" src="assets/video/take-esteira.mp4"></video><figcaption>Cardio</figcaption></figure><figure class="mc w"><img src="assets/img/fit-piso.webp" alt="" loading="lazy"><figcaption>Pisos</figcaption></figure><figure class="mc "><video muted loop playsinline preload="none" poster="assets/video/take-catraca.webp" src="assets/video/take-catraca.mp4"></video><figcaption>Catracas</figcaption></figure><figure class="mc w"><video muted loop playsinline preload="none" poster="assets/video/armario.webp" src="assets/video/armario.mp4"></video><figcaption>Armários inteligentes</figcaption></figure></div>
+    <ul class="facts"><li>Pronta entrega e importação direto da fábrica</li><li>À vista, boleto ou cartão</li><li>Envio para todo o Brasil</li></ul>
+  </div>
+</section>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()})},{threshold:.3});
+document.querySelectorAll('video').forEach(function(v){io.observe(v)});
+</script>
 </body>
 </html>
