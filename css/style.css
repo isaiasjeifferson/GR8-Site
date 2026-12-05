@@ -151,15 +151,13 @@ mark.lime{background:var(--lime)}
 
 /* Tipos de pedido */
 .orders{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
-.order{position:relative;border-radius:var(--r);padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
-.order__head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.order h3{font-size:22px;font-weight:500;padding-top:8px}
-.order p{font-size:15px;position:relative;z-index:1}
-.order--gray{background:#E2E3DD}
-.order--lime{background:var(--lime)}
-.order--white{background:#fff}
-.order--black{background:#000;color:#fff}
-.order--black img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.order{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;transition:background var(--fast)}
+.order:hover{background:var(--lime)}
+.order__n{font-size:14px;font-weight:600;color:var(--violet)}
+.order h3{font-size:24px;font-weight:500;line-height:1.1;min-height:2.2em}
+.order__who{font-weight:600;font-size:15px}
+.order p{font-size:15px}
+.order p:last-of-type{margin-bottom:12px}
 
 /* GR8FIT */
 .fit{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
