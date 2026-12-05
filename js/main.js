@@ -276,8 +276,22 @@
       next.disabled = end;
     }
     function go(d) {
-      var i = Math.max(0, Math.min(items.length - 1, current() + d));
-      track.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+      // Avança até o primeiro item que ainda não aparece inteiro, para que um
+      // card largo entre de uma vez em vez de ir aparecendo aos pedaços.
+      var x = track.scrollLeft, w = track.clientWidth, base = items[0].offsetLeft, i = -1, k;
+      if (d > 0) {
+        for (k = 0; k < items.length; k++) {
+          if (items[k].offsetLeft - base + items[k].offsetWidth > x + w + 4) { i = k; break; }
+        }
+        if (i < 0) i = items.length - 1;
+        if (items[i].offsetLeft - base <= x + 4) i = Math.min(items.length - 1, current() + 1);
+      } else {
+        for (k = 0; k < items.length; k++) {
+          if (items[k].offsetLeft - base >= x - w - 4) { i = k; break; }
+        }
+        if (i < 0 || items[i].offsetLeft - base >= x - 4) i = Math.max(0, current() - 1);
+      }
+      track.scrollTo({ left: items[i].offsetLeft - base, behavior: 'smooth' });
     }
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });
