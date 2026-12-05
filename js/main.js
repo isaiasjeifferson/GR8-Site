@@ -162,6 +162,11 @@
     a.addEventListener('click', function () { tipo.value = a.dataset.tipoLink; tipo.dispatchEvent(new Event('change', { bubbles: true })); });
   });
 
+  /* Campos obrigatórios: inputs comuns e grupos de opções */
+  var REQ = '[required], fieldset[data-required]';
+  function isEmpty(f) { return f.tagName === 'FIELDSET' ? !f.querySelector(':checked') : !f.value.trim(); }
+  function focusOf(f) { return f._btn || (f.tagName === 'FIELDSET' ? f.querySelector('input') : f); }
+
   /* Formulários em etapas */
   $$('form[data-wa]').forEach(function (form) {
     var steps = $$('.step', form);
@@ -192,14 +197,14 @@
     }
     function check(st) {
       var bad = null;
-      $$('[required]', st).forEach(function (f) {
-        var invalid = !f.value.trim();
+      $$(REQ, st).forEach(function (f) {
+        var invalid = isEmpty(f);
         f.classList.toggle('is-invalid', invalid);
         f.setAttribute('aria-invalid', invalid);
         if (invalid && !bad) bad = f;
       });
       err.hidden = !bad;
-      if (bad) (bad._btn || bad).focus();
+      if (bad) focusOf(bad).focus();
       return !bad;
     }
     next.addEventListener('click', function () { if (check(steps[cur])) show(cur + 1, true); });
@@ -211,6 +216,8 @@
   /* O aviso de erro some assim que o campo é preenchido */
   $$('form[data-wa]').forEach(function (form) {
     function clear(e) {
+      var fs = e.target.closest('fieldset.is-invalid');
+      if (fs && fs.querySelector(':checked')) { fs.classList.remove('is-invalid'); fs.removeAttribute('aria-invalid'); }
       if (!e.target.value || !e.target.value.trim()) return;
       e.target.classList.remove('is-invalid');
       e.target.removeAttribute('aria-invalid');
@@ -226,19 +233,19 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('.form__err', form), bad = null;
-      $$('[required]', form).forEach(function (f) {
-        var invalid = !f.value.trim();
+      $$(REQ, form).forEach(function (f) {
+        var invalid = isEmpty(f);
         f.classList.toggle('is-invalid', invalid);
         f.setAttribute('aria-invalid', invalid);
         if (invalid && !bad) bad = f;
       });
       err.hidden = !bad;
-      if (bad) { if (form._goTo) { form._goTo(bad); err.hidden = false; } (bad._btn || bad).focus(); return; }
+      if (bad) { if (form._goTo) { form._goTo(bad); err.hidden = false; } focusOf(bad).focus(); return; }
 
       var data = {}, order = [];
       Array.prototype.forEach.call(form.elements, function (f) {
         if (!f.name || !f.value.trim()) return;
-        if (f.type === 'checkbox' && !f.checked) return;
+        if ((f.type === 'checkbox' || f.type === 'radio') && !f.checked) return;
         if (!data[f.name]) { data[f.name] = []; order.push(f.name); }
         data[f.name].push(f.value.trim());
       });
