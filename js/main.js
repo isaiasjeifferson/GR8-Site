@@ -63,7 +63,13 @@
       });
       var lines = ['Olá! Vim pelo site da GR8 Equipamentos e preenchi o formulário de ' + TITLES[form.dataset.wa] + '.', ''];
       order.forEach(function (k) { lines.push('*' + k + ':* ' + data[k].join(', ')); });
-      window.open(wa(lines.join('\n')), '_blank', 'noopener');
+      var link = document.createElement('a');
+      link.href = wa(lines.join('\n'));
+      link.target = '_blank';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     });
   });
 
