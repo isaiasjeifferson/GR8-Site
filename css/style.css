@@ -155,11 +155,15 @@ mark.lime{background:var(--lime)}
 
 /* Tipos de pedido */
 .orders{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
-.order{background:#fff;border-radius:var(--r);padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px}
-.order__n{font-size:14px;font-weight:600;color:var(--violet);margin-bottom:4px}
-.order__title{font-size:23px;font-weight:500;line-height:1.1;min-height:2.2em}
-.order__who{font-weight:600;font-size:15px}
-.order__txt{font-size:15px}
+.order{background:#fff;color:#000;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px;transition:background var(--fast)}
+.order:hover{background:var(--lime)}
+.order__n{font-size:14px;font-weight:600;color:var(--gray)}
+.order__title{font-size:22px;font-weight:500;line-height:1.15}
+.order__txt{font-size:15px;color:#3a3a3a}
+.order__go{align-self:flex-end;margin-top:auto;padding-top:6px;color:var(--gray);transition:transform var(--fast),color var(--fast)}
+.order__go svg{display:block;width:20px;height:20px}
+.order:hover .order__go{color:#000;transform:translateY(3px)}
+.order:hover .order__n,.order:hover .order__txt{color:#000}
 .orders{margin-top:28px}
 .orders__hint{margin-top:16px;font-size:14px;color:var(--gray)}
 .more{margin-top:56px;background:#000;color:#fff;border-radius:var(--r);padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
