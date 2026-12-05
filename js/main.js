@@ -196,6 +196,11 @@
     });
   });
 
+  /* Vídeo: respeita quem prefere menos movimento */
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  }
+
   $('#ano').textContent = new Date().getFullYear();
 
 })();
