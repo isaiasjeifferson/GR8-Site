@@ -116,7 +116,7 @@ mark.lime{background:var(--lime)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:18px}
 .eyebrow::before{content:"";width:22px;height:3px;background:var(--violet,#5F259F);border-radius:2px}
 .carousel__track li{position:relative}
-.carousel__tag{white-space:nowrap;position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:500;padding:6px 12px;border-radius:99px}
+.carousel__tag{white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:500;padding:6px 12px;border-radius:99px}
 .fcard--1{background:var(--lime-2)}
 .fcard--2{background:var(--lime)}
 .fcard--3{background:var(--lime-3)}
