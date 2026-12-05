@@ -7,7 +7,7 @@
 <meta name="description" content="Equipamentos para academia com preço competitivo, pagamento facilitado, pronta entrega, grandes lotes e pedidos personalizados. Atendimento direto pelo WhatsApp.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo/simbolo-8-limao.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/saira-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,164 +15,256 @@
 
 <header class="header" id="topo">
   <div class="wrap header__in">
-    <a href="#topo" class="header__logo"><img src="assets/logo/gr8-equipamentos-cor-fundo-claro.svg" alt="GR8 Equipamentos" width="150" height="58"></a>
+    <a href="#topo" class="header__logo"><img src="assets/logo/gr8-equipamentos-cor-fundo-escuro.svg" alt="GR8 Equipamentos" width="150" height="58"></a>
     <nav class="nav" id="nav" aria-label="Menu principal">
-      <a href="#diferenciais">Diferenciais</a>
-      <a href="#como-comprar">Como comprar</a>
       <a href="#pedidos">Tipos de pedido</a>
+      <a href="#como-funciona">Como funciona</a>
       <a href="#gr8fit">Projeto GR8FIT</a>
       <a href="#revendedor">Seja revendedor</a>
       <a href="#faq">Dúvidas</a>
+      <a href="#" data-catalog class="nav__catalog">Catálogo</a>
     </nav>
     <div class="header__cta">
-      <a href="#" class="link-catalog" data-catalog>Ver catálogo</a>
-      <a href="#orcamento" class="btn btn--outline btn--sm">Pedir orçamento</a>
-      <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      <a href="#" class="link-catalog" data-catalog>Catálogo</a>
+      <a href="#orcamento" class="btn btn--lime btn--sm">Pedir orçamento</a>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="conteudo">
 
-<!-- HERO -->
+<!-- 01 HERO -->
 <section class="hero">
+  <div class="glow glow--lime" aria-hidden="true"></div>
+  <div class="glow glow--violet" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="eyebrow">Para quem exige mais. GR8.</p>
-      <h1>Estrutura profissional <span class="hl">para a sua academia</span></h1>
-      <p class="lead">Halteres, anilhas, barras, puxadores, torres e kits com preço competitivo, pagamento facilitado e atendimento direto com quem entende de academia.</p>
-      <div class="actions">
-        <a href="#orcamento" class="btn btn--lime">Falar com um especialista</a>
-        <a href="#" class="btn-play" data-catalog><span class="btn-play__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h11v14H4zM15 8l5-3v14l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>Ver catálogo</a>
+      <p class="badge rv"><span class="badge__dot"></span>Equipamentos para academia · envio para todo o Brasil</p>
+      <h1 class="rv">Sua academia cresce. <span class="lime">A estrutura acompanha.</span></h1>
+      <p class="lead rv">Halteres, anilhas, barras, puxadores, torres e kits com preço competitivo, pagamento facilitado e atendimento direto com quem monta academia de verdade.</p>
+      <div class="actions rv">
+        <a href="#orcamento" class="btn btn--lime">Pedir orçamento</a>
+        <a href="#" class="btn btn--ghost" data-catalog>Ver catálogo</a>
       </div>
-      <hr class="hero__rule">
-      <ul class="chips" aria-label="O que você encontra">
-        <li>Pronta entrega</li><li>Lotes grandes</li><li>Sob encomenda</li>
-        <li>Personalizados</li><li>Preço competitivo</li><li>Pagamento facilitado</li>
-      </ul>
+      <p class="hero__info rv">Atendimento direto no WhatsApp · Pronta entrega e sob encomenda</p>
     </div>
 
-    <div class="hero__visual" aria-hidden="false">
-      <div class="ring ring--1"></div><div class="ring ring--2"></div>
-      <figure class="hero__photo hero__photo--main"><img src="assets/img/dsc03061.jpg" alt="Torre vertical de halteres cromados GR8 em parede violeta" width="1000" height="1332"></figure>
-      <figure class="hero__photo hero__photo--sec"><img src="assets/img/dsc03008.jpg" alt="Fileira de halteres GR8 de 30 e 50 kg" width="1000" height="1332" loading="lazy"></figure>
-      <div class="float float--stock"><span class="dot"></span><div><small>Disponível</small><b>Pronta entrega</b></div></div>
-      <div class="float float--pay"><small>Formas de pagamento</small><b>À vista · Boleto · Cartão</b><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-      <div class="float float--badge" aria-hidden="true"><img src="assets/logo/simbolo-8-limao.svg" alt=""></div>
-    </div>
-  </div>
-
-  <div class="wrap trust">
-    <p class="trust__label">Por que comprar com a GR8</p>
-    <ul class="trust__list">
-      <li><b>Envio</b> para todo o Brasil</li>
-      <li><b>À vista</b> com condição especial</li>
-      <li><b>Boleto e cartão</b></li>
-      <li><b>Orçamento</b> personalizado</li>
-      <li><b>Família GR8FIT</b> — uso real</li>
-    </ul>
-  </div>
-</section>
-
-<!-- DIFERENCIAIS -->
-<section class="section" id="diferenciais">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="pill">Diferenciais</span>
-      <span class="sec-head__aside">Feito para uso pesado.</span>
-    </div>
-    <h2 class="statement">Equipe sua academia com <span class="hl">preço competitivo</span>, pagamento que cabe no seu planejamento e um atendimento que <span class="hl-v">responde rápido</span> — do primeiro contato à entrega.</h2>
-
-    <div class="cards4">
-      <article class="fcard fcard--photo">
-        <img src="assets/img/dsc03015.jpg" alt="Close da empunhadura recartilhada de um halter GR8" loading="lazy">
-        <span class="fcard__tag">Acabamento GR8</span>
-      </article>
-      <article class="fcard fcard--1">
-        <svg class="fcard__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34l10-10 7 7 15-15M30 16h10v10"/></svg>
-        <h3>Preço competitivo</h3>
-        <p>Compra direta, sem intermediários. Condições melhores para lotes e academias completas.</p>
-      </article>
-      <article class="fcard fcard--2">
-        <svg class="fcard__ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 20h36M12 30h8"/></svg>
-        <h3>Pagamento facilitado</h3>
-        <p>À vista com condição especial, boleto ou cartão. Para projetos maiores, montamos uma proposta sob medida.</p>
-      </article>
-      <article class="fcard fcard--3">
-        <svg class="fcard__ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 1-15.6 27L6 42l9-2.4A18 18 0 0 0 24 42"/><path d="M24 14v10l6 4"/></svg>
-        <h3>Atendimento ágil</h3>
-        <p>Fala direto com a equipe pelo WhatsApp. Orçamento rápido, sem formulário que some no limbo.</p>
-      </article>
+    <div class="hero__visual rv">
+      <!-- Demonstração animada do celular -->
+      <div id="gr8-mobile-animation" class="phone-stage" role="img" aria-label="Demonstração: formulário do site preenchido e enviado para o WhatsApp da GR8">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="scr scr--form is-on">
+            <div class="scr__head"><img src="assets/logo/simbolo-8-limao.svg" alt="" width="22" height="22"><b>Orçamento GR8</b></div>
+            <div class="f"><small>Nome</small><span data-type="Marina Costa"></span></div>
+            <div class="f"><small>Cidade / UF</small><span data-type="Santos/SP"></span></div>
+            <small class="scr__lbl">Equipamentos</small>
+            <div class="scr__chips"><i data-chip>Halteres</i><i data-chip>Anilhas</i><i>Barras</i><i>Kits</i></div>
+            <small class="scr__lbl">Pagamento</small>
+            <div class="scr__chips"><i data-pay>À vista</i><i>Boleto</i><i>Cartão</i></div>
+            <div class="scr__btn">Enviar pelo WhatsApp</div>
+          </div>
+          <div class="scr scr--chat">
+            <div class="scr__head"><img src="assets/logo/simbolo-8-limao.svg" alt="" width="26" height="26"><div><b>GR8 Equipamentos</b><small>online</small></div></div>
+            <div class="chat">
+              <div class="b b--out" data-b>Olá! Vim pelo site da GR8 e preenchi o formulário de <b>orçamento</b>.<br>Halteres, Anilhas · À vista</div>
+              <div class="b b--in b--typing" data-typing><span></span><span></span><span></span></div>
+              <div class="b b--in" data-b>Recebido, Marina. Já estou montando a sua proposta.</div>
+              <div class="b b--in b--card" data-b><small>Proposta GR8</small><b>Halteres + Anilhas</b><span>Condição especial à vista</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="notif notif--1"><span class="notif__ico"></span><div><small>Site GR8</small><b>Formulário enviado</b></div></div>
+        <div class="notif notif--2"><span class="notif__ico notif__ico--v"></span><div><small>WhatsApp</small><b>Proposta recebida</b></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- COMO COMPRAR (faixa limão) -->
-<section class="band" id="como-comprar">
-  <div class="band__mark" aria-hidden="true">GR8</div>
-  <div class="wrap band__grid">
-    <div class="quote-card" aria-label="Exemplo de orçamento">
-      <div class="quote-card__top">
-        <span class="chip-dark"><img src="assets/logo/simbolo-8-limao.svg" alt="" width="18" height="18"> Orçamento GR8</span>
-        <span class="status">Respondido</span>
-      </div>
-      <p class="quote-card__label">Kit academia completa</p>
-      <p class="quote-card__value">Sob medida</p>
-      <ul class="quote-card__lines">
-        <li><span>Halteres 2–50 kg</span><span>Pronta entrega</span></li>
-        <li><span>Anilhas e barras</span><span>Lote</span></li>
-        <li><span>Gravação da sua marca</span><span>Personalizado</span></li>
-      </ul>
-      <div class="quote-card__actions">
-        <span class="mini">À vista</span><span class="mini">Boleto</span><span class="mini">Cartão</span>
-        <a href="#orcamento" class="plus" aria-label="Ir para o formulário de orçamento">+</a>
-      </div>
-    </div>
-    <div class="band__text">
-      <h2>Do orçamento à entrega em 3 passos</h2>
-      <ol class="steps">
-        <li><span class="steps__n">1</span><div><b>Conte o que precisa.</b> Preencha o formulário ou consulte o catálogo — leva menos de um minuto.</div></li>
-        <li><span class="steps__n">2</span><div><b>Receba a proposta no WhatsApp.</b> Preço, prazo e condição de pagamento, direto com a equipe.</div></li>
-        <li><span class="steps__n">3</span><div><b>Feche e receba.</b> Pronta entrega ou programado, com envio para todo o Brasil.</div></li>
-      </ol>
-      <a href="#orcamento" class="btn btn--black">Começar meu orçamento</a>
-    </div>
+<!-- 02 BENEFÍCIOS -->
+<section class="benefits">
+  <div class="wrap benefits__grid">
+    <article class="benefit rv">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23l7-7 5 5 10-10M21 11h6v6"/></svg>
+      <div><h3>Preço competitivo</h3><p>Compra direta, com condição melhor para lotes e academias completas.</p></div>
+    </article>
+    <article class="benefit rv">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="16" rx="3"/><path d="M4 14h24M9 20h5"/></svg>
+      <div><h3>Pagamento facilitado</h3><p>À vista com condição especial, boleto ou cartão. Você escolhe.</p></div>
+    </article>
+    <article class="benefit rv">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 10v6l4 3"/></svg>
+      <div><h3>Atendimento ágil</h3><p>Fala direto com a equipe pelo WhatsApp e recebe a proposta sem enrolação.</p></div>
+    </article>
   </div>
 </section>
 
-<!-- TIPOS DE PEDIDO -->
+<!-- 03 BENTO: TIPOS DE PEDIDO -->
 <section class="section" id="pedidos">
   <div class="wrap">
     <div class="sec-head">
-      <span class="pill">Tipos de pedido</span>
-      <span class="sec-head__aside">Do halter avulso à academia inteira.</span>
+      <p class="eyebrow rv">Tipos de pedido</p>
+      <h2 class="h2 rv">Tudo o que a sua academia precisa, <span class="lime">do jeito que o pedido é.</span></h2>
+      <p class="sub rv">Do halter avulso à academia inteira: escolha como quer comprar e fale com a gente.</p>
     </div>
-    <h2 class="h2">Atendemos o seu pedido <span class="hl">do jeito que ele é</span></h2>
-    <div class="orders">
-      <article class="order">
-        <span class="order__n">01</span>
-        <h3>Pronta entrega</h3>
-        <p>Itens em estoque para sair rápido. Ideal para reposição ou para quem precisa começar já.</p>
-        <button class="order__cta" data-tipo="Pronta entrega">Consultar estoque →</button>
+
+    <div class="bento">
+      <article class="card card--wide rv">
+        <div class="card__viz viz-stock" aria-hidden="true">
+          <span class="chip-live"><i></i>Pronta entrega</span>
+          <div class="rack">
+            <div class="db" style="--s:.5"><i></i><b></b><i></i><small>5</small></div>
+            <div class="db" style="--s:.62"><i></i><b></b><i></i><small>10</small></div>
+            <div class="db" style="--s:.74"><i></i><b></b><i></i><small>20</small></div>
+            <div class="db" style="--s:.87"><i></i><b></b><i></i><small>30</small></div>
+            <div class="db" style="--s:1"><i></i><b></b><i></i><small>50</small></div>
+          </div>
+          <div class="rack__base"></div>
+        </div>
+        <div class="card__body">
+          <h3>Pronta entrega</h3>
+          <p>Itens em estoque para sair rápido. Ideal para reposição ou para quem precisa começar já.</p>
+          <button class="card__cta" data-tipo="Pronta entrega">Consultar estoque <span>→</span></button>
+        </div>
       </article>
-      <article class="order">
-        <span class="order__n">02</span>
-        <h3>Lotes e grandes pedidos</h3>
-        <p>Academias, condomínios, hotéis e studios. Condição especial por volume e entrega programada.</p>
-        <button class="order__cta" data-tipo="Lote / grande pedido">Pedir proposta de lote →</button>
+
+      <article class="card rv">
+        <div class="card__viz viz-lot" aria-hidden="true">
+          <div class="lot"></div>
+          <div class="lot__count"><small>Lote</small><b data-lot>0</b><small>un.</small></div>
+        </div>
+        <div class="card__body">
+          <h3>Lotes e grandes pedidos</h3>
+          <p>Academias, condomínios, hotéis e studios, com condição especial por volume.</p>
+          <button class="card__cta" data-tipo="Lote / grande pedido">Pedir proposta de lote <span>→</span></button>
+        </div>
       </article>
-      <article class="order">
-        <span class="order__n">03</span>
-        <h3>Sob encomenda</h3>
-        <p>Modelos e quantidades fora do estoque, com prazo combinado antes do fechamento.</p>
-        <button class="order__cta" data-tipo="Sob encomenda">Consultar prazo →</button>
+
+      <article class="card rv">
+        <div class="card__viz viz-time" aria-hidden="true">
+          <div class="tl">
+            <div class="tl__line"><i></i></div>
+            <div class="tl__n"><span></span><small>Pedido</small></div>
+            <div class="tl__n"><span></span><small>Produção</small></div>
+            <div class="tl__n"><span></span><small>Envio</small></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>Sob encomenda</h3>
+          <p>Modelos e quantidades fora do estoque, com prazo combinado antes do fechamento.</p>
+          <button class="card__cta" data-tipo="Sob encomenda">Consultar prazo <span>→</span></button>
+        </div>
       </article>
-      <article class="order order--violet">
-        <span class="order__n">04</span>
-        <h3>Personalizados</h3>
-        <p>Equipamentos com a marca da sua academia, cores e acabamentos definidos para o seu espaço.</p>
-        <button class="order__cta" data-tipo="Equipamento personalizado">Personalizar →</button>
+
+      <article class="card card--wide card--violet rv">
+        <div class="card__viz viz-custom" aria-hidden="true">
+          <svg class="plate" viewBox="0 0 220 220">
+            <defs><path id="arc" d="M110 110m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs>
+            <circle cx="110" cy="110" r="106" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="110" cy="110" r="94" fill="none" class="plate__ring" stroke-width="5"/>
+            <g class="plate__spin"><text class="plate__txt"><textPath href="#arc" startOffset="0">SUA ACADEMIA · SUA MARCA · SUA ACADEMIA · SUA MARCA ·</textPath></text></g>
+            <circle cx="110" cy="110" r="52" fill="#161616" stroke="#2a2a2a" stroke-width="2"/>
+            <circle cx="110" cy="110" r="20" fill="#000" stroke="#3a3a3a" stroke-width="3"/>
+          </svg>
+          <div class="swatches"><i style="--c:#D1F446"></i><i style="--c:#fff"></i><i style="--c:#B78CF0"></i></div>
+        </div>
+        <div class="card__body">
+          <h3>Equipamentos personalizados</h3>
+          <p>A marca da sua academia gravada no equipamento, com cores e acabamentos definidos para o seu espaço.</p>
+          <button class="card__cta" data-tipo="Equipamento personalizado">Personalizar <span>→</span></button>
+        </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DEMONSTRAÇÃO -->
+<section class="section section--demo">
+  <div class="wrap">
+    <div class="sec-head sec-head--center">
+      <p class="eyebrow rv">Seu pedido, do seu jeito</p>
+      <h2 class="h2 rv">Monte a lista. <span class="lime">A gente resolve o resto.</span></h2>
+      <p class="sub rv">Você diz o que precisa, escolhe como prefere pagar e recebe a proposta completa no WhatsApp.</p>
+    </div>
+    <!-- Demonstração animada do pedido -->
+    <div id="gr8-pedido-animation" class="od rv" role="img" aria-label="Demonstração ilustrativa de um pedido sendo montado e enviado pelo WhatsApp">
+      <aside class="od__side">
+        <img src="assets/logo/simbolo-8-limao.svg" alt="" width="30" height="30">
+        <button data-cat="Halteres" class="is-on">Halteres</button>
+        <button data-cat="Anilhas">Anilhas</button>
+        <button data-cat="Barras">Barras</button>
+        <button data-cat="Torres">Torres</button>
+        <button data-cat="Kits">Kits</button>
+      </aside>
+      <div class="od__main">
+        <div class="od__bar"><b data-od-title>Halteres</b><span>Exemplo ilustrativo</span></div>
+        <ul class="od__items" data-od-items></ul>
+      </div>
+      <aside class="od__sum">
+        <p class="od__sumt">Resumo do pedido</p>
+        <ul data-od-sum></ul>
+        <p class="od__empty" data-od-empty>Nenhum item ainda</p>
+        <div class="od__total"><span>Itens</span><b data-od-total>0</b></div>
+        <div class="od__pay"><i data-od-pay>À vista</i><i>Boleto</i><i>Cartão</i></div>
+        <div class="od__send" data-od-send>Enviar pelo WhatsApp</div>
+      </aside>
+      <div class="od__cursor" data-od-cursor><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="od__toast" data-od-toast><span></span>Mensagem pronta no WhatsApp da GR8</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 COMO FUNCIONA -->
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow rv">Como funciona</p>
+      <h2 class="h2 rv">Do orçamento à entrega <span class="lime">em três passos.</span></h2>
+    </div>
+    <div class="steps">
+      <article class="step rv">
+        <div class="step__viz" aria-hidden="true"><div class="mini-form"><i></i><i></i><i class="s"></i><b></b></div></div>
+        <span class="step__n">01</span>
+        <h3>Conte o que precisa</h3>
+        <p>Preencha o formulário ou consulte o catálogo. Leva menos de um minuto.</p>
+      </article>
+      <article class="step rv">
+        <div class="step__viz" aria-hidden="true"><div class="mini-chat"><i></i><i class="in"></i><i class="in s"></i></div></div>
+        <span class="step__n">02</span>
+        <h3>Receba a proposta no WhatsApp</h3>
+        <p>Preço e condição de pagamento, direto com a equipe da GR8.</p>
+      </article>
+      <article class="step rv">
+        <div class="step__viz" aria-hidden="true">
+          <svg class="mini-route" viewBox="0 0 220 90"><path class="mini-route__p" d="M14 70C60 70 60 22 110 22s50 48 96 48"/><circle cx="14" cy="70" r="6"/><circle class="mini-route__end" cx="206" cy="70" r="6"/><rect class="mini-route__box" x="-9" y="-9" width="18" height="18" rx="3"/></svg>
+        </div>
+        <span class="step__n">03</span>
+        <h3>Feche e receba</h3>
+        <p>Pronta entrega ou sob encomenda, com envio para todo o Brasil.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETO GR8FIT -->
+<section class="section section--fit" id="gr8fit">
+  <div class="wrap gr8fit">
+    <div class="gr8fit__text">
+      <p class="eyebrow rv">Projeto realizado</p>
+      <h2 class="h2 rv">GR8FIT: a academia que <span class="lime">montamos do zero.</span></h2>
+      <p class="sub rv">A GR8FIT, em Ilhabela/SP, é a nossa academia e foi equipada inteira pela GR8 Equipamentos. Cada halter, rack e anilha passa pelo teste mais exigente que existe: o uso diário.</p>
+      <ul class="ticks rv">
+        <li>Projeto completo de equipamentos</li>
+        <li>Identidade GR8 aplicada nos produtos</li>
+        <li>Equipamento validado em uso real</li>
+      </ul>
+      <a href="#orcamento" class="btn btn--lime rv" data-tipo-link="Montar academia completa">Quero montar a minha</a>
+    </div>
+    <div class="gr8fit__gallery">
+      <img class="g1 rv" src="assets/img/dsc03032.jpg" alt="Aluno treinando na GR8FIT com rack GR8 ao fundo" loading="lazy">
+      <img class="g2 rv" src="assets/img/dsc03061.jpg" alt="Torre vertical de halteres cromados GR8" loading="lazy">
+      <img class="g3 rv" src="assets/img/dsc03008.jpg" alt="Fileira de halteres GR8 de 30 e 50 kg" loading="lazy">
     </div>
   </div>
 </section>
@@ -180,7 +272,7 @@
 <!-- CATÁLOGO -->
 <section class="section section--tight">
   <div class="wrap">
-    <a href="#" class="catalog" data-catalog>
+    <a href="#" class="catalog rv" data-catalog>
       <img src="assets/img/dsc03011.jpg" alt="Rack de halteres GR8 de 30 a 50 kg" loading="lazy">
       <div class="catalog__body">
         <p class="eyebrow">Catálogo GR8</p>
@@ -192,43 +284,21 @@
   </div>
 </section>
 
-<!-- PROJETO GR8FIT -->
-<section class="section section--dark" id="gr8fit">
-  <div class="wrap gr8fit">
-    <div class="gr8fit__text">
-      <span class="pill pill--lime">Projeto realizado</span>
-      <h2 class="h2">GR8FIT: a academia que <span class="hl">montamos do zero</span></h2>
-      <p>A GR8FIT, em Ilhabela/SP, é a nossa academia — e foi equipada inteira pela GR8 Equipamentos. Cada halter, rack e anilha passou pelo teste mais exigente: o uso diário, todos os dias.</p>
-      <ul class="ticks">
-        <li>Projeto completo de equipamentos</li>
-        <li>Identidade GR8 aplicada nos produtos</li>
-        <li>Equipamento validado em uso real</li>
-      </ul>
-      <a href="#orcamento" class="btn btn--lime" data-tipo-link="Montar academia completa">Quero montar a minha</a>
-    </div>
-    <div class="gr8fit__gallery">
-      <img class="g1" src="assets/img/dsc03032.jpg" alt="Aluno treinando na GR8FIT com rack GR8 ao fundo" loading="lazy">
-      <img class="g2" src="assets/img/dsc03064.jpg" alt="Halteres cromados GR8 no chão da academia" loading="lazy">
-      <img class="g3" src="assets/img/dsc03061.jpg" alt="Torre de halteres GR8 na GR8FIT" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- FORMULÁRIOS -->
+<!-- ORÇAMENTO -->
 <section class="section" id="orcamento">
   <div class="wrap forms">
     <div class="forms__intro">
-      <span class="pill">Orçamento</span>
-      <h2 class="h2">Preencha e <span class="hl">fale com a gente no WhatsApp</span></h2>
-      <p>Suas respostas viram uma mensagem pronta no WhatsApp da GR8. É só enviar — sem cadastro, sem e-mail perdido.</p>
-      <ul class="contact-list">
+      <p class="eyebrow rv">Orçamento</p>
+      <h2 class="h2 rv">Preencha e <span class="lime">fale com a gente no WhatsApp.</span></h2>
+      <p class="sub rv">Suas respostas viram uma mensagem pronta no WhatsApp da GR8. É só enviar, sem cadastro e sem e-mail perdido.</p>
+      <ul class="contact-list rv">
         <li><span>WhatsApp</span><a href="https://wa.me/5512992314827" target="_blank" rel="noopener">(12) 99231-4827</a></li>
         <li><span>E-mail</span><a href="mailto:contato@gr8equipamentos.com.br">contato@gr8equipamentos.com.br</a></li>
         <li><span>Instagram</span><a href="https://www.instagram.com/gr8equipamentos/" target="_blank" rel="noopener">@gr8equipamentos</a></li>
       </ul>
     </div>
 
-    <form class="form" id="form-orcamento" data-wa="orcamento" novalidate>
+    <form class="form rv" id="form-orcamento" data-wa="orcamento" novalidate>
       <div class="grid2">
         <label>Nome*<input name="Nome" required autocomplete="name"></label>
         <label>WhatsApp*<input name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
@@ -277,11 +347,11 @@
 <section class="section section--violet" id="revendedor">
   <div class="wrap forms">
     <div class="forms__intro">
-      <span class="pill pill--lime">Seja revendedor</span>
-      <h2 class="h2">Leve a GR8 para a sua região</h2>
-      <p>Lojas, representantes e profissionais do setor fitness: conte um pouco sobre você e a nossa equipe retorna pelo WhatsApp com as condições de revenda.</p>
+      <p class="eyebrow rv">Seja revendedor</p>
+      <h2 class="h2 rv">Leve a GR8 para a sua região.</h2>
+      <p class="sub rv">Conte um pouco sobre a sua operação e a nossa equipe retorna pelo WhatsApp com as condições de revenda.</p>
     </div>
-    <form class="form form--light" id="form-revenda" data-wa="revenda" novalidate>
+    <form class="form rv" id="form-revenda" data-wa="revenda" novalidate>
       <div class="grid2">
         <label>Nome*<input name="Nome" required autocomplete="name"></label>
         <label>WhatsApp*<input name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
@@ -303,20 +373,34 @@
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- 06 FAQ -->
 <section class="section" id="faq">
   <div class="wrap faq">
     <div>
-      <span class="pill">Dúvidas</span>
-      <h2 class="h2">Perguntas frequentes</h2>
-      <p class="muted">Não achou? <a href="https://wa.me/5512992314827" target="_blank" rel="noopener" class="ul">Chama no WhatsApp.</a></p>
+      <p class="eyebrow rv">Dúvidas</p>
+      <h2 class="h2 rv">Tudo o que você precisa saber.</h2>
+      <p class="sub rv">Não achou? <a href="https://wa.me/5512992314827" target="_blank" rel="noopener" class="ul">Chama no WhatsApp.</a></p>
     </div>
-    <div class="faq__list">
-      <details><summary>Vocês entregam para todo o Brasil?</summary><p>Sim. O frete e o prazo são calculados no orçamento, conforme o volume e a sua cidade.</p></details>
-      <details><summary>Quais as formas de pagamento?</summary><p>À vista (dinheiro ou Pix) com condição especial, boleto ou cartão. Para lotes e projetos completos, montamos uma proposta sob medida.</p></details>
-      <details><summary>Vocês atendem pedidos grandes e sob encomenda?</summary><p>Sim. Atendemos de itens avulsos a academias completas. Em pedidos sob encomenda, o prazo é combinado com você antes do fechamento.</p></details>
-      <details><summary>Dá para gravar a marca da minha academia?</summary><p>Sim. Fazemos equipamentos personalizados. Conte no formulário o que você imagina e enviamos as opções.</p></details>
-      <details><summary>Como funciona o formulário do site?</summary><p>Suas respostas viram uma mensagem pronta no WhatsApp da GR8. Você só confirma o envio e já fala direto com a equipe.</p></details>
+    <div class="acc">
+      <div class="acc__item rv"><button aria-expanded="false">Vocês entregam para todo o Brasil?<i></i></button><div class="acc__panel"><div><p>Sim. O frete é calculado no orçamento, conforme o volume do pedido e a sua cidade.</p></div></div></div>
+      <div class="acc__item rv"><button aria-expanded="false">Quais as formas de pagamento?<i></i></button><div class="acc__panel"><div><p>À vista (dinheiro ou Pix) com condição especial, boleto ou cartão. Para lotes e projetos completos, montamos uma proposta sob medida.</p></div></div></div>
+      <div class="acc__item rv"><button aria-expanded="false">Vocês atendem pedidos grandes e sob encomenda?<i></i></button><div class="acc__panel"><div><p>Sim. Atendemos de itens avulsos a academias completas. Em pedidos sob encomenda, o prazo é combinado com você antes do fechamento.</p></div></div></div>
+      <div class="acc__item rv"><button aria-expanded="false">Dá para gravar a marca da minha academia?<i></i></button><div class="acc__panel"><div><p>Sim. Fazemos equipamentos personalizados. Conte no formulário o que você imagina e enviamos as opções.</p></div></div></div>
+      <div class="acc__item rv"><button aria-expanded="false">Como funciona o formulário do site?<i></i></button><div class="acc__panel"><div><p>Suas respostas viram uma mensagem pronta no WhatsApp da GR8. Você só confirma o envio e já fala direto com a equipe.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CTA FINAL -->
+<section class="final">
+  <div class="glow glow--lime" aria-hidden="true"></div>
+  <img class="final__mark" src="assets/logo/simbolo-8-limao.svg" alt="" aria-hidden="true">
+  <div class="wrap final__in">
+    <h2 class="rv">O próximo nível da sua academia <span class="lime">começa aqui.</span></h2>
+    <p class="rv">Peso de verdade, feito para uso pesado. Fale com a GR8 e receba a sua proposta.</p>
+    <div class="actions rv">
+      <a href="#orcamento" class="btn btn--lime">Pedir orçamento</a>
+      <a href="https://wa.me/5512992314827?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GR8%20Equipamentos." target="_blank" rel="noopener" class="btn btn--ghost">Chamar no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -327,11 +411,11 @@
     <div>
       <img src="assets/logo/gr8-equipamentos-cor-fundo-escuro.svg" alt="GR8 Equipamentos" width="170" height="66">
       <p class="footer__tag">Performance · Durabilidade · Design</p>
-      <p class="muted">Marca irmã da GR8FIT · Ilhabela/SP</p>
+      <p class="muted">Equipamentos para academia com envio para todo o Brasil. Marca irmã da GR8FIT, de Ilhabela/SP.</p>
     </div>
     <div>
       <h4>Navegação</h4>
-      <a href="#diferenciais">Diferenciais</a><a href="#pedidos">Tipos de pedido</a><a href="#gr8fit">Projeto GR8FIT</a><a href="#revendedor">Seja revendedor</a><a href="#" data-catalog>Catálogo</a>
+      <a href="#pedidos">Tipos de pedido</a><a href="#como-funciona">Como funciona</a><a href="#gr8fit">Projeto GR8FIT</a><a href="#revendedor">Seja revendedor</a><a href="#" data-catalog>Catálogo</a>
     </div>
     <div>
       <h4>Contato</h4>
@@ -341,7 +425,7 @@
       <a href="https://www.facebook.com/profile.php?id=61577453024658" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
-  <div class="wrap footer__bottom"><span>© <span id="ano">2026</span> GR8 Equipamentos</span><span>Envio para todo o Brasil</span></div>
+  <div class="wrap footer__bottom"><span>© <span id="ano">2026</span> GR8 Equipamentos. Todos os direitos reservados.</span><span>Envio para todo o Brasil</span></div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5512992314827?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GR8%20Equipamentos." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
