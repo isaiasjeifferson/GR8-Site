@@ -248,7 +248,8 @@ mark.lime{background:var(--lime)}
 .sel__btn.is-empty span{color:#8a8c90}
 .sel__btn::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #000;border-bottom:2px solid #000;transform:translateY(-3px) rotate(45deg);transition:transform var(--fast)}
 .sel.open .sel__btn::after{transform:translateY(2px) rotate(-135deg)}
-.sel__list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:18px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.18),0 0 0 1px var(--line);max-height:270px;overflow:auto;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s .22s}
+.sel__list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:18px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.18),0 0 0 1px var(--line);max-height:420px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s .22s}
+.sel__list::-webkit-scrollbar{width:6px}.sel__list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}.sel__list::-webkit-scrollbar-track{background:transparent;margin:14px 0}
 .sel.open .sel__list{opacity:1;transform:none;visibility:visible;transition-delay:0s}
 .sel__list li{padding:11px 14px;border-radius:12px;font-size:15.5px;cursor:pointer;outline:0}
 .sel__list li:hover,.sel__list li:focus{background:var(--page)}
@@ -277,7 +278,13 @@ mark.lime{background:var(--lime)}
 .equip__group label:has(:focus-visible),.opts label:has(:focus-visible){outline:3px solid var(--violet);outline-offset:2px}
 .equip__sum{font-size:13px;color:var(--gray);margin-top:8px}
 
-.reseller{background:var(--violet);color:#fff;border-radius:40px;padding:56px}
+.reseller{position:relative;color:#fff;border-radius:40px;padding:56px;background:
+  radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.5px) 0 0/16px 16px,
+  radial-gradient(70% 90% at 0% 0%,#7B3CC4 0%,transparent 60%),
+  radial-gradient(60% 80% at 100% 100%,#43167A 0%,transparent 65%),
+  linear-gradient(120deg,var(--violet) 0%,#4E1C8A 100%)}
+.reseller>*{position:relative}
+.reseller>.reseller__mark{position:absolute;left:3%;top:6%;width:94%;height:88%;max-width:none;object-fit:contain;filter:invert(1);opacity:.07;pointer-events:none}
 .reseller .sub{color:#eadff7}
 
 /* Dúvidas */
