@@ -149,19 +149,6 @@
     show(0);
   });
 
-  /* Cards "tipo de pedido" pré-selecionam o formulário */
-  var tipo = $('#tipo');
-  $$('[data-tipo]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      tipo.value = b.dataset.tipo;
-      tipo.dispatchEvent(new Event('change', { bubbles: true }));
-      $('#orcamento').scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-  $$('[data-tipo-link]').forEach(function (a) {
-    a.addEventListener('click', function () { tipo.value = a.dataset.tipoLink; tipo.dispatchEvent(new Event('change', { bubbles: true })); });
-  });
-
   /* Campos obrigatórios: inputs comuns e grupos de opções */
   var REQ = '[required], fieldset[data-required]';
   function isEmpty(f) { return f.tagName === 'FIELDSET' ? !f.querySelector(':checked') : !f.value.trim(); }
@@ -250,7 +237,7 @@
         data[f.name].push(f.value.trim());
       });
       // dados de contato primeiro, depois o pedido
-      var first = ['Nome', 'WhatsApp', 'Empresa', 'Cidade/UF', 'Segmento'];
+      var first = ['Nome', 'WhatsApp', 'Empresa', 'Cidade/UF', 'Segmento', 'Projeto'];
       order.sort(function (x, y) {
         var a = first.indexOf(x), b = first.indexOf(y);
         return (a < 0 ? 99 : a) - (b < 0 ? 99 : b);

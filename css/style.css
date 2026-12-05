@@ -130,8 +130,12 @@ mark.lime{background:var(--lime)}
 .cat p{font-size:15px;color:#3a3a3a}
 
 /* Faixa limão */
-.band{position:relative;background:var(--lime);padding:88px 0;overflow:hidden}
-.band__mark{position:absolute;left:-3%;bottom:-12%;width:112%;max-width:none;opacity:.07;pointer-events:none}
+.band{position:relative;padding:88px 0;overflow:hidden;background:
+  radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.5px) 0 0/16px 16px,
+  radial-gradient(70% 90% at 12% 0%,#E9FB8F 0%,transparent 60%),
+  radial-gradient(60% 80% at 100% 100%,var(--lime-2) 0%,transparent 65%),
+  linear-gradient(120deg,var(--lime) 0%,#C8EE3A 100%)}
+.band__mark{position:absolute;left:4%;top:8%;width:92%;height:84%;max-width:none;object-fit:contain;object-position:center;opacity:.08;pointer-events:none}
 .band__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .band h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:28px;max-width:14ch}
 .steps{display:grid;gap:18px}
@@ -151,17 +155,12 @@ mark.lime{background:var(--lime)}
 
 /* Tipos de pedido */
 .orders{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
-.order{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border-radius:var(--r);padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;transition:background var(--fast),transform var(--fast)}
-.order:hover{background:var(--lime);transform:translateY(-3px)}
-.order:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
-.order__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.order__n{font-size:14px;font-weight:600;color:var(--violet)}
-.order__go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#000;color:var(--lime);transition:transform var(--fast)}
-.order__go svg{width:18px;height:18px}
-.order:hover .order__go{transform:translateY(3px)}
+.order{background:#fff;border-radius:var(--r);padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.order__n{font-size:14px;font-weight:600;color:var(--violet);margin-bottom:4px}
 .order__title{font-size:23px;font-weight:500;line-height:1.1;min-height:2.2em}
 .order__who{font-weight:600;font-size:15px}
 .order__txt{font-size:15px}
+.orders{margin-top:28px}
 .orders__hint{margin-top:16px;font-size:14px;color:var(--gray)}
 .more{margin-top:56px;background:#000;color:#fff;border-radius:var(--r);padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .more__title{font-size:clamp(24px,2.8vw,32px);font-weight:500;margin-bottom:6px}
@@ -210,6 +209,7 @@ mark.lime{background:var(--lime)}
 .contact-list a{font-weight:600;font-size:18px;overflow-wrap:anywhere}.contact-list a:hover{color:var(--violet)}
 .form{background:#fff;color:#000;border-radius:34px;padding:34px;display:grid;gap:18px}
 .form label,.field{display:grid;gap:7px;font-size:14px;font-weight:500;position:relative}
+.form__pick{font-size:14px;font-weight:500;background:var(--lime-3);border-radius:99px;padding:8px 16px;width:fit-content}
 .grid2__full{grid-column:1/-1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
 .form input:not([type=checkbox]),.form textarea,.sel__btn{width:100%;font:400 16px Outfit,sans-serif;padding:13px 16px;border-radius:var(--r-sm);border:1.5px solid transparent;background:var(--page);color:#000;transition:border-color var(--fast),background var(--fast)}

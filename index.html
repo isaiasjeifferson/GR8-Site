@@ -20,7 +20,7 @@
     <nav class="nav" id="nav" aria-label="Menu principal">
       <a href="#linha">Equipamentos</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#pedidos">Tipos de pedido</a>
+      <a href="#pedidos">Como atendemos</a>
       <a href="#revendedor">Seja revendedor</a>
       <a href="#faq">Dúvidas</a>
       <a href="#" data-catalog class="nav__catalog">Catálogo</a>
@@ -225,35 +225,35 @@
 
 <section class="section" id="pedidos">
   <div class="wrap">
-    <div class="sec-top"><span class="pill">Tipos de pedido</span></div>
-    <h2 class="h2">Escolha como você <mark>quer comprar</mark></h2>
+    <div class="sec-top"><span class="pill">Como atendemos</span></div>
+    <h2 class="h2">Do estoque ou <mark>direto da fábrica</mark></h2>
+    <p class="sub">Você conta o tamanho do seu projeto e a gente monta a proposta com o que sai do estoque e o que vem de importação.</p>
     <div class="orders">
-      <button type="button" class="order" data-tipo="Pronta entrega">
-        <span class="order__top"><span class="order__n">01</span><span class="order__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        <span class="order__title">Pronta entrega</span>
-        <span class="order__who">Para quem precisa agora</span>
-        <span class="order__txt">Equipamentos em estoque, para repor uma peça ou começar já.</span>
-      </button>
-      <button type="button" class="order" data-tipo="Projeto ou grande volume">
-        <span class="order__top"><span class="order__n">02</span><span class="order__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        <span class="order__title">Projetos e grandes volumes</span>
-        <span class="order__who">Para academias, redes, condomínios e hotéis</span>
-        <span class="order__txt">Condição especial por volume, da sala pequena à academia inteira.</span>
-      </button>
-      <button type="button" class="order" data-tipo="Importação direto da fábrica">
-        <span class="order__top"><span class="order__n">03</span><span class="order__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        <span class="order__title">Importação direto da fábrica</span>
-        <span class="order__who">Para quem quer um modelo específico</span>
-        <span class="order__txt">Trazemos em contêiner, direto da fábrica, o que não está em estoque.</span>
-      </button>
-      <button type="button" class="order" data-tipo="Personalizado de fábrica">
-        <span class="order__top"><span class="order__n">04</span><span class="order__go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-        <span class="order__title">Personalizados de fábrica</span>
-        <span class="order__who">Para quem quer a própria marca</span>
-        <span class="order__txt">O seu logo e as suas cores aplicados no equipamento, já na fábrica.</span>
-      </button>
+      <article class="order">
+        <span class="order__n">01</span>
+        <h3 class="order__title">Pronta entrega</h3>
+        <p class="order__who">Para o que já está em estoque</p>
+        <p class="order__txt">Parte do catálogo fica em estoque e sai sem espera.</p>
+      </article>
+      <article class="order">
+        <span class="order__n">02</span>
+        <h3 class="order__title">Importação direto da fábrica</h3>
+        <p class="order__who">Para o que não está em estoque</p>
+        <p class="order__txt">Trazemos em contêiner, com prazo combinado antes de fechar.</p>
+      </article>
+      <article class="order">
+        <span class="order__n">03</span>
+        <h3 class="order__title">Projetos e grandes volumes</h3>
+        <p class="order__who">Para academias, redes, condomínios e hotéis</p>
+        <p class="order__txt">Condição especial por volume, da sala pequena à academia inteira.</p>
+      </article>
+      <article class="order">
+        <span class="order__n">04</span>
+        <h3 class="order__title">Personalizados de fábrica</h3>
+        <p class="order__who">Para quem quer a própria marca</p>
+        <p class="order__txt">O seu logo e as suas cores aplicados no equipamento, já na fábrica.</p>
+      </article>
     </div>
-    <p class="orders__hint">Toque em uma opção e ela já vai marcada no orçamento logo abaixo.</p>
   </div>
 </section>
 
@@ -271,14 +271,7 @@
     </div>
     <form class="form" id="form-orcamento" data-wa="orcamento" novalidate>
       <div class="step" data-title="O que você precisa?">
-        <label>Tipo de pedido*
-          <select name="Tipo de pedido" id="tipo" required>
-            <option value="">Selecione</option>
-            <option>Pronta entrega</option><option>Projeto ou grande volume</option>
-            <option>Importação direto da fábrica</option><option>Personalizado de fábrica</option>
-            <option>Montar academia completa</option>
-          </select>
-        </label>
+        <fieldset class="opts" data-required><legend>Qual é o seu projeto?*</legend><div class="opts__row"><label><input type="radio" name="Projeto" value="Montar academia completa">Montar academia completa</label><label><input type="radio" name="Projeto" value="Ampliar ou renovar a academia">Ampliar ou renovar a academia</label><label><input type="radio" name="Projeto" value="Comprar alguns equipamentos">Comprar alguns equipamentos</label><label><input type="radio" name="Projeto" value="Ainda estou pesquisando">Ainda estou pesquisando</label></div></fieldset>
         <fieldset class="equip">
         <legend>Equipamentos de interesse</legend>
         <div class="equip__group" data-group="Musculação">
@@ -397,7 +390,7 @@
     </div>
     <div>
       <h4>Navegação</h4>
-      <a href="#linha">Equipamentos</a><a href="#pedidos">Tipos de pedido</a><a href="#revendedor">Seja revendedor</a><a href="#" data-catalog>Catálogo</a>
+      <a href="#linha">Equipamentos</a><a href="#pedidos">Como atendemos</a><a href="#revendedor">Seja revendedor</a><a href="#" data-catalog>Catálogo</a>
     </div>
     <div>
       <h4>Contato</h4>
