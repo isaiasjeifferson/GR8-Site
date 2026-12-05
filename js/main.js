@@ -250,7 +250,7 @@
         data[f.name].push(f.value.trim());
       });
       // dados de contato primeiro, depois o pedido
-      var first = ['Nome', 'WhatsApp', 'Empresa', 'Cidade/UF', 'Perfil'];
+      var first = ['Nome', 'WhatsApp', 'Empresa', 'Cidade/UF', 'Segmento'];
       order.sort(function (x, y) {
         var a = first.indexOf(x), b = first.indexOf(y);
         return (a < 0 ? 99 : a) - (b < 0 ? 99 : b);

@@ -210,6 +210,7 @@ mark.lime{background:var(--lime)}
 .contact-list a{font-weight:600;font-size:18px;overflow-wrap:anywhere}.contact-list a:hover{color:var(--violet)}
 .form{background:#fff;color:#000;border-radius:34px;padding:34px;display:grid;gap:18px}
 .form label,.field{display:grid;gap:7px;font-size:14px;font-weight:500;position:relative}
+.grid2__full{grid-column:1/-1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
 .form input:not([type=checkbox]),.form textarea,.sel__btn{width:100%;font:400 16px Outfit,sans-serif;padding:13px 16px;border-radius:var(--r-sm);border:1.5px solid transparent;background:var(--page);color:#000;transition:border-color var(--fast),background var(--fast)}
 .form textarea{resize:vertical;min-height:96px}

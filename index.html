@@ -262,7 +262,7 @@
     <div class="forms__intro">
       <span class="pill">Orçamento</span>
       <h2 class="h2">Preencha e fale com a gente no <mark>WhatsApp</mark></h2>
-      <p class="sub">Três etapas rápidas. Suas respostas viram uma mensagem pronta no WhatsApp da GR8, e é só enviar.</p>
+      <p class="sub">Duas etapas rápidas. Suas respostas viram uma mensagem pronta no WhatsApp da GR8, e é só enviar.</p>
       <ul class="contact-list">
         <li><span>WhatsApp</span><a href="https://wa.me/5512992314827" target="_blank" rel="noopener">(12) 99231-4827</a></li>
         <li><span>E-mail</span><a href="mailto:contato@gr8equipamentos.com.br">contato@gr8equipamentos.com.br</a></li>
@@ -322,29 +322,14 @@
         <p class="equip__sum" data-equip-sum hidden></p>
       </fieldset>
       </div>
-      <div class="step" data-title="Como prefere pagar?">
-        <label>Forma de pagamento de interesse
-          <select name="Pagamento">
-            <option value="">Selecione</option>
-            <option value="À vista (dinheiro ou Pix)">À vista, dinheiro ou Pix (com condição especial)</option>
-            <option>Boleto</option><option>Cartão</option><option>Quero conversar</option>
-          </select>
-        </label>
-        <label>Observação<textarea name="Observação" rows="3"></textarea></label>
-      </div>
       <div class="step" data-title="Para quem enviamos a proposta?">
         <div class="grid2">
           <label>Nome*<input name="Nome" required autocomplete="name"></label>
           <label>WhatsApp*<input name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
-          <label>Cidade / UF*<input name="Cidade/UF" required></label>
-          <label>Você é*
-            <select name="Perfil" required>
-              <option value="">Selecione</option>
-              <option>Academia / studio</option><option>Condomínio / empresa</option>
-              <option>Personal trainer</option><option>Academia em casa</option><option>Outro</option>
-            </select>
-          </label>
+          <label class="grid2__full">Cidade / UF*<input name="Cidade/UF" required></label>
         </div>
+        <fieldset class="opts" data-required><legend>Segmento*</legend><div class="opts__row"><label><input type="radio" name="Segmento" value="Academia">Academia</label><label><input type="radio" name="Segmento" value="Studio ou box">Studio ou box</label><label><input type="radio" name="Segmento" value="Condomínio">Condomínio</label><label><input type="radio" name="Segmento" value="Hotel ou empresa">Hotel ou empresa</label><label><input type="radio" name="Segmento" value="Personal trainer">Personal trainer</label><label><input type="radio" name="Segmento" value="Uso residencial">Uso residencial</label><label><input type="radio" name="Segmento" value="Outro">Outro</label></div></fieldset>
+        <label>Observação<textarea name="Observação" rows="2"></textarea></label>
       </div>
       <p class="form__err" role="alert" hidden>Preencha os campos obrigatórios.</p>
       <div class="form__nav"><button class="btn btn--lime btn--block" type="submit">Enviar pelo WhatsApp</button></div>
