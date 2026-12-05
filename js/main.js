@@ -162,6 +162,64 @@
     a.addEventListener('click', function () { tipo.value = a.dataset.tipoLink; tipo.dispatchEvent(new Event('change', { bubbles: true })); });
   });
 
+  /* Formulários em etapas */
+  $$('form[data-wa]').forEach(function (form) {
+    var steps = $$('.step', form);
+    if (steps.length < 2) return;
+    var nav = $('.form__nav', form), submit = $('[type=submit]', nav), err = $('.form__err', form);
+    var head = document.createElement('div');
+    head.className = 'steps-head';
+    head.innerHTML = '<div class="steps-head__row"><p class="steps-head__title" tabindex="-1"></p><span class="steps-head__n"></span></div><div class="steps-bar" aria-hidden="true"></div>';
+    var title = $('.steps-head__title', head), num = $('.steps-head__n', head), bar = $('.steps-bar', head);
+    steps.forEach(function () { bar.appendChild(document.createElement('i')); });
+    form.insertBefore(head, steps[0]);
+    var back = document.createElement('button');
+    back.type = 'button'; back.className = 'btn btn--line'; back.textContent = 'Voltar';
+    var next = document.createElement('button');
+    next.type = 'button'; next.className = 'btn btn--lime'; next.textContent = 'Continuar';
+    nav.insertBefore(back, submit); nav.insertBefore(next, submit);
+    var cur = 0;
+    function show(i, focus) {
+      cur = i;
+      steps.forEach(function (st, j) { st.hidden = j !== i; bar.children[j].classList.toggle('on', j <= i); });
+      title.textContent = steps[i].dataset.title;
+      num.textContent = 'Etapa ' + (i + 1) + ' de ' + steps.length;
+      back.hidden = i === 0;
+      next.hidden = i === steps.length - 1;
+      submit.hidden = i !== steps.length - 1;
+      err.hidden = true;
+      if (focus) title.focus();
+    }
+    function check(st) {
+      var bad = null;
+      $$('[required]', st).forEach(function (f) {
+        var invalid = !f.value.trim();
+        f.classList.toggle('is-invalid', invalid);
+        f.setAttribute('aria-invalid', invalid);
+        if (invalid && !bad) bad = f;
+      });
+      err.hidden = !bad;
+      if (bad) (bad._btn || bad).focus();
+      return !bad;
+    }
+    next.addEventListener('click', function () { if (check(steps[cur])) show(cur + 1, true); });
+    back.addEventListener('click', function () { show(cur - 1, true); });
+    form._goTo = function (field) { show(steps.indexOf(field.closest('.step'))); };
+    show(0);
+  });
+
+  /* O aviso de erro some assim que o campo é preenchido */
+  $$('form[data-wa]').forEach(function (form) {
+    function clear(e) {
+      if (!e.target.value || !e.target.value.trim()) return;
+      e.target.classList.remove('is-invalid');
+      e.target.removeAttribute('aria-invalid');
+      if (!$('.is-invalid', form)) $('.form__err', form).hidden = true;
+    }
+    form.addEventListener('input', clear);
+    form.addEventListener('change', clear);
+  });
+
   /* Formulários -> mensagem no WhatsApp */
   var TITLES = { orcamento: 'ORÇAMENTO', revenda: 'REVENDEDOR' };
   $$('form[data-wa]').forEach(function (form) {
@@ -175,7 +233,7 @@
         if (invalid && !bad) bad = f;
       });
       err.hidden = !bad;
-      if (bad) { (bad._btn || bad).focus(); return; }
+      if (bad) { if (form._goTo) { form._goTo(bad); err.hidden = false; } (bad._btn || bad).focus(); return; }
 
       var data = {}, order = [];
       Array.prototype.forEach.call(form.elements, function (f) {
@@ -183,6 +241,12 @@
         if (f.type === 'checkbox' && !f.checked) return;
         if (!data[f.name]) { data[f.name] = []; order.push(f.name); }
         data[f.name].push(f.value.trim());
+      });
+      // dados de contato primeiro, depois o pedido
+      var first = ['Nome', 'WhatsApp', 'Empresa', 'Cidade/UF', 'Perfil'];
+      order.sort(function (x, y) {
+        var a = first.indexOf(x), b = first.indexOf(y);
+        return (a < 0 ? 99 : a) - (b < 0 ? 99 : b);
       });
       var lines = ['Olá! Vim pelo site da GR8 Equipamentos e preenchi o formulário de ' + TITLES[form.dataset.wa] + '.', ''];
       order.forEach(function (k) { lines.push('*' + k + ':* ' + data[k].join(', ')); });
