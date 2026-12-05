@@ -362,17 +362,34 @@ mark.lime{background:var(--lime)}
 }
 
 /* Hero com mosaico de vídeos */
-.hero__grid{grid-template-columns:.8fr 1.5fr;gap:36px;align-items:center}
-.hero h1{font-size:clamp(32px,3.1vw,44px)}
-.hero h1 mark{white-space:nowrap}
+.hero{padding-top:14px}
 .mc{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#000;min-height:0;min-width:0}
-.mc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mc video,.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .mc figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#fff;border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bento{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);gap:10px;height:clamp(500px,44vw,640px);margin-right:calc((100vw - min(1160px,100vw - 40px))/-2 + 20px);
-  grid-template-areas:"a a b c d" "a a b c d" "a a b g d" "e f f g d" "e f f g h" "e f f g h"}
-.mc--a{grid-area:a}.mc--b{grid-area:b}.mc--c{grid-area:c}.mc--d{grid-area:d}.mc--e{grid-area:e}.mc--f{grid-area:f}.mc--g{grid-area:g}.mc--h{grid-area:h}
+.mosaic{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);gap:10px;height:clamp(540px,46vw,700px);width:min(1800px,100% - 40px);margin-inline:auto;
+  grid-template-areas:"a b t1 t1 t2 t2 g h" "a b x x x x g h" "a c x x x x i h" "d c x x x x i j" "d c b1 b1 b2 b2 i j"}
+.mc--a{grid-area:a}.mc--b{grid-area:b}.mc--c{grid-area:c}.mc--d{grid-area:d}.mc--t1{grid-area:t1}.mc--t2{grid-area:t2}.mc--b1{grid-area:b1}.mc--b2{grid-area:b2}.mc--g{grid-area:g}.mc--h{grid-area:h}.mc--i{grid-area:i}.mc--j{grid-area:j}
+.mosaic__text{grid-area:x;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 12px;background:var(--page);border-radius:40px;box-shadow:0 0 46px 42px var(--page)}
+.mosaic__text .eyebrow{margin-bottom:14px}
+.hero .mosaic__text h1{font-size:clamp(28px,3.2vw,48px);margin-bottom:14px;max-width:17ch}
+.hero h1 mark{white-space:nowrap}
+.mosaic__text .lead{font-size:clamp(15px,1.25vw,18px);max-width:44ch;margin-bottom:22px}
+.duo{display:inline-flex;align-items:center;gap:4px;padding:6px;background:#fff;border-radius:99px;box-shadow:0 0 0 1.5px #000,0 10px 24px -12px rgba(0,0,0,.35)}
+.duo__main{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;background:var(--lime);font-weight:600;font-size:16px;white-space:nowrap;transition:background var(--fast),color var(--fast)}
+.duo__main svg{width:18px;height:18px;transition:transform var(--fast)}
+.duo__main:hover{background:#000;color:var(--lime)}
+.duo__main:hover svg{transform:translateX(4px)}
+.duo__alt{display:inline-flex;align-items:center;min-height:48px;padding:0 20px 0 16px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap;transition:background var(--fast)}
+.duo__alt:hover{background:var(--lilac)}
 @media(max-width:900px){
-  .hero__grid{grid-template-columns:1fr;gap:28px}
-  .bento{height:660px;margin-right:0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(6,1fr);grid-template-areas:"a a b" "a a b" "c g d" "c g d" "e f f" "h f f"}
-  .mc figcaption{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:5px 9px;font-size:11.5px}
+  .mosaic{height:auto;grid-template-columns:repeat(4,1fr);grid-template-rows:120px 120px auto 120px 120px;gap:8px;
+    grid-template-areas:"a b b h" "a t2 t2 h" "x x x x" "c b1 b1 i" "c j g i"}
+  .mc--d,.mc--t1,.mc--b2{display:none}
+  .mosaic__text{padding:26px 0;box-shadow:0 0 26px 22px var(--page);border-radius:24px}
+  .hero .mosaic__text h1{font-size:clamp(30px,8.4vw,40px)}
+  .mosaic__text .lead{font-size:16px}
+  .mc{border-radius:16px}
+  .mc figcaption{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:4px 9px;font-size:11px}
 }
+@media(max-width:380px){.duo__main{padding:0 16px;font-size:15px}.duo__alt{padding:0 12px 0 10px;font-size:14px}}
+@media(min-width:901px){.mc--t2 figcaption{bottom:auto;top:10px}}
