@@ -404,19 +404,19 @@
   }
   afterLoad(posterQueue);
 
-  /* Vídeos: poucos tocando ao mesmo tempo.
-     No hero tocam 3 por vez (2 no celular) e em cada carrossel 1 por vez; os demais ficam
-     parados na capa e entram em rodízio quando o anterior termina. Fora da tela, tudo pausa. */
+  /* Vídeos: tocam os que estão na faixa central da tela.
+     No hero até 4 por vez (3 no celular) e em cada carrossel 2 por vez. Um pouco antes de
+     um vídeo terminar, o próximo já começa. Perto das bordas ou fora da tela, tudo pausa. */
   var TURN = 8000;
   function groupOf(v) {
     var c = v.closest('.mosaic, [data-carousel]') || v.parentNode;
     if (!c._vg) c._vg = { vis: [], on: [], last: -1, all: $$('video[data-autoplay]', c),
-      max: c.classList.contains('mosaic') ? (window.innerWidth < 900 ? 2 : 3) : 1 };
+      max: c.classList.contains('mosaic') ? (window.innerWidth < 900 ? 3 : 4) : 2 };
     return c._vg;
   }
   function startVideo(v) {
     var g = groupOf(v);
-    setPoster(v);
+    setPoster(v); v._handed = false;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
     clearTimeout(v._t); clearTimeout(v._turn);
     v._t = setTimeout(function () {
@@ -431,9 +431,9 @@
     if (i > -1) g.on.splice(i, 1);
     clearTimeout(v._t); clearTimeout(v._turn); v.pause();
   }
-  function fill(g) {
+  function fill(g, extra) {
     var n = g.all.length;
-    while (g.on.length < g.max) {
+    while (g.on.length < g.max + (extra || 0)) {
       var cand = g.vis.filter(function (v) { return g.on.indexOf(v) < 0; });
       if (!cand.length) break;
       cand.sort(function (x, y) {
@@ -448,6 +448,11 @@
   } else {
     vids.forEach(function (v) {
       v.loop = false;
+      v.addEventListener('timeupdate', function () {
+        var g = groupOf(v);
+        if (v._handed || g.vis.length <= g.max || !v.duration || v.duration - v.currentTime > 1.2) return;
+        v._handed = true; fill(g, 1);
+      });
       v.addEventListener('ended', function () {
         var g = groupOf(v);
         if (g.vis.length <= g.max) { if (g.on.indexOf(v) > -1) startVideo(v); return; }
@@ -461,7 +466,7 @@
         else { if (i > -1) g.vis.splice(i, 1); release(v); }
         fill(g);
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.4, rootMargin: '-12% 0px -12% 0px' });
     vids.forEach(function (v) { io.observe(v); });
   }
 
