@@ -36,3 +36,6 @@
   RewriteRule ^(docs|\.agents|\.claude|\.git)(/|$) - [F,L]
   RewriteRule ^(skills-lock\.json|README\.md)$ - [F,L]
 </IfModule>
+
+# Textos (llms.txt, robots.txt) em UTF-8
+AddCharset UTF-8 .txt
