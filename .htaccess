@@ -29,3 +29,10 @@
   AddType image/webp .webp
   AddType video/mp4 .mp4
 </IfModule>
+
+# Arquivos internos do repositório: sem acesso pelo site
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(docs|\.agents|\.claude|\.git)(/|$) - [F,L]
+  RewriteRule ^(skills-lock\.json|README\.md)$ - [F,L]
+</IfModule>
