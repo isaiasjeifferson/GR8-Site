@@ -424,7 +424,7 @@
       v._tries = (v._tries || 0) + 1;
       if (v._tries <= 3) { v.load(); startVideo(v); }
     }, 5000);
-    v._turn = setTimeout(function () { if (g.vis.length > g.max) { release(v); fill(g); } }, TURN);
+    v._turn = setTimeout(function () { if (!v._hover && g.vis.length > g.max) { release(v); fill(g); } }, TURN);
   }
   function release(v) {
     var g = groupOf(v), i = g.on.indexOf(v);
@@ -448,14 +448,27 @@
   } else {
     vids.forEach(function (v) {
       v.loop = false;
+      /* Passar o mouse (ou tocar) em um vídeo faz ele rodar na hora */
+      var host = v.closest('li, figure') || v;
+      host.addEventListener('mouseenter', function () {
+        var g = groupOf(v);
+        v._hover = true;
+        if (g.on.indexOf(v) < 0) g.on.push(v);
+        startVideo(v);
+      });
+      host.addEventListener('mouseleave', function () {
+        var g = groupOf(v);
+        v._hover = false;
+        if (g.on.length > g.max) release(v);
+      });
       v.addEventListener('timeupdate', function () {
         var g = groupOf(v);
-        if (v._handed || g.vis.length <= g.max || !v.duration || v.duration - v.currentTime > 1.2) return;
+        if (v._hover || v._handed || g.vis.length <= g.max || !v.duration || v.duration - v.currentTime > 1.2) return;
         v._handed = true; fill(g, 1);
       });
       v.addEventListener('ended', function () {
         var g = groupOf(v);
-        if (g.vis.length <= g.max) { if (g.on.indexOf(v) > -1) startVideo(v); return; }
+        if (v._hover || g.vis.length <= g.max) { if (g.on.indexOf(v) > -1) startVideo(v); return; }
         release(v); fill(g);
       });
     });
