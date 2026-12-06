@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/logo/simbolo-8-limao.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -200,11 +200,11 @@
     <div class="more">
       <div>
         <h3 class="more__title">Isto é só uma amostra</h3>
-        <p>O catálogo tem muito mais modelos e variações, e ainda importamos direto da fábrica o que você precisar, inclusive personalizado.</p>
+        <p>O catálogo tem muito mais, e importamos direto da fábrica o que você precisar.</p>
       </div>
-      <div class="more__actions">
-        <a href="#" class="btn btn--lime btn--arrow" data-catalog>Ver catálogo completo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#orcamento" class="btn btn--outline-light">Pedir orçamento</a>
+      <div class="duo">
+        <a href="#" class="duo__main" data-catalog>Ver catálogo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#orcamento" class="duo__alt">Pedir orçamento</a>
       </div>
     </div>
   </div>
@@ -270,7 +270,7 @@
     <div class="forms__intro">
       <span class="pill">Orçamento</span>
       <h2 class="h2">Preencha e fale com a gente no <mark>WhatsApp</mark></h2>
-      <p class="sub">Duas etapas rápidas. Suas respostas viram uma mensagem pronta no WhatsApp da GR8, e é só enviar.</p>
+      <p class="sub">Suas respostas viram uma mensagem pronta no WhatsApp da GR8.</p>
       <ul class="contact-list">
         <li><span>WhatsApp</span><a href="https://wa.me/5512992314827" target="_blank" rel="noopener">(12) 99231-4827</a></li>
         <li><span>E-mail</span><a href="mailto:contato@gr8equipamentos.com.br">contato@gr8equipamentos.com.br</a></li>
@@ -279,7 +279,9 @@
     </div>
     <form class="form" id="form-orcamento" data-wa="orcamento" novalidate>
       <div class="step" data-title="O que você precisa?">
-        <fieldset class="opts" data-required><legend>Qual é o seu projeto?*</legend><div class="opts__row"><label><input type="radio" name="Projeto" value="Montar academia completa">Montar academia completa</label><label><input type="radio" name="Projeto" value="Ampliar ou renovar a academia">Ampliar ou renovar a academia</label><label><input type="radio" name="Projeto" value="Comprar alguns equipamentos">Comprar alguns equipamentos</label><label><input type="radio" name="Projeto" value="Ainda estou pesquisando">Ainda estou pesquisando</label></div></fieldset>
+        <label>Qual é o seu projeto?*
+              <select name="Projeto" required><option value="">Selecione</option><option>Montar academia completa</option><option>Ampliar ou renovar a academia</option><option>Comprar alguns equipamentos</option><option>Ainda estou pesquisando</option></select>
+            </label>
         <fieldset class="equip">
         <legend>Equipamentos de interesse</legend>
         <div class="equip__group" data-group="Musculação">
@@ -327,9 +329,17 @@
         <div class="grid2">
           <label>Nome*<input name="Nome" required autocomplete="name"></label>
           <label>WhatsApp*<input name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
-          <label class="grid2__full">Cidade / UF*<input name="Cidade/UF" required></label>
+          <div class="local" data-local>
+            <label>Estado*
+              <select required data-uf><option value="">Selecione</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PR">Paraná</option><option value="PB">Paraíba</option><option value="PA">Pará</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RJ">Rio de Janeiro</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SE">Sergipe</option><option value="SP">São Paulo</option><option value="TO">Tocantins</option></select>
+            </label>
+            <label>Cidade*<input data-city required autocomplete="off" placeholder="Escolha o estado primeiro"></label>
+            <input type="hidden" name="Cidade/UF">
+          </div>
+          <label class="grid2__full">Segmento*
+              <select name="Segmento" required><option value="">Selecione</option><option>Academia</option><option>Studio ou box</option><option>Condomínio</option><option>Hotel ou empresa</option><option>Personal trainer</option><option>Uso residencial</option><option>Outro</option></select>
+            </label>
         </div>
-        <fieldset class="opts" data-required><legend>Segmento*</legend><div class="opts__row"><label><input type="radio" name="Segmento" value="Academia">Academia</label><label><input type="radio" name="Segmento" value="Studio ou box">Studio ou box</label><label><input type="radio" name="Segmento" value="Condomínio">Condomínio</label><label><input type="radio" name="Segmento" value="Hotel ou empresa">Hotel ou empresa</label><label><input type="radio" name="Segmento" value="Personal trainer">Personal trainer</label><label><input type="radio" name="Segmento" value="Uso residencial">Uso residencial</label><label><input type="radio" name="Segmento" value="Outro">Outro</label></div></fieldset>
         <label>Observação<textarea name="Observação" rows="2"></textarea></label>
       </div>
       <p class="form__err" role="alert" hidden>Preencha os campos obrigatórios.</p>
@@ -366,8 +376,14 @@
           <div class="grid2">
             <label>Nome*<input name="Nome" required autocomplete="name"></label>
             <label>WhatsApp*<input name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
-            <label>Empresa<input name="Empresa"></label>
-            <label>Cidade / UF*<input name="Cidade/UF" required></label>
+            <div class="local" data-local>
+              <label>Estado*
+                <select required data-uf><option value="">Selecione</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PR">Paraná</option><option value="PB">Paraíba</option><option value="PA">Pará</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RJ">Rio de Janeiro</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SE">Sergipe</option><option value="SP">São Paulo</option><option value="TO">Tocantins</option></select>
+              </label>
+              <label>Cidade*<input data-city required autocomplete="off" placeholder="Escolha o estado primeiro"></label>
+              <input type="hidden" name="Cidade/UF">
+            </div>
+            <label class="grid2__full">Empresa<input name="Empresa"></label>
           </div>
           <label>Observação<textarea name="Observação" rows="2"></textarea></label>
         </div>
@@ -422,6 +438,6 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
 
-<script src="js/main.js?v=14"></script>
+<script src="js/main.js?v=15"></script>
 </body>
 </html>

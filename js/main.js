@@ -44,7 +44,7 @@
   var selN = 0;
   function closeAll(except) {
     $$('.sel.open').forEach(function (o) {
-      if (o !== except) { o.classList.remove('open'); $('.sel__btn', o).setAttribute('aria-expanded', false); }
+      if (o !== except) { o.classList.remove('open'); var b = $('.sel__btn', o); if (b) b.setAttribute('aria-expanded', false); }
     });
   }
   $$('.form select').forEach(function (sel) {
@@ -151,8 +151,91 @@
 
   /* Campos obrigatórios: inputs comuns e grupos de opções */
   var REQ = '[required], fieldset[data-required]';
-  function isEmpty(f) { return f.tagName === 'FIELDSET' ? !f.querySelector(':checked') : !f.value.trim(); }
+  function isEmpty(f) {
+    if (f.tagName === 'FIELDSET') return !f.querySelector(':checked');
+    if (!f.value.trim()) return true;
+    return f._check ? !f._check() : false;
+  }
+  function setErr(err, bad) {
+    err.textContent = bad && bad._msg && bad.value && bad.value.trim() ? bad._msg : 'Preencha os campos obrigatórios.';
+    err.hidden = !bad;
+  }
   function focusOf(f) { return f._btn || (f.tagName === 'FIELDSET' ? f.querySelector('input') : f); }
+
+  /* WhatsApp: máscara e conferência de DDD e número */
+  var DDD = '11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
+  function phoneDigits(v) {
+    var d = v.replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+  $$('input[name="WhatsApp"]').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var d = phoneDigits(inp.value), o = '';
+      if (d.length) o = '(' + d.slice(0, 2);
+      if (d.length >= 3) o += ') ' + (d.length > 10 ? d.slice(2, 7) + '-' + d.slice(7) : d.length > 6 ? d.slice(2, 6) + '-' + d.slice(6) : d.slice(2));
+      inp.value = o;
+    });
+    inp._check = function () {
+      var d = phoneDigits(inp.value);
+      if (d.length < 10 || DDD.indexOf(d.slice(0, 2)) < 0) return false;
+      if (/^(\d)\1+$/.test(d.slice(2))) return false;
+      return d.length === 11 ? d.charAt(2) === '9' : /[2-5]/.test(d.charAt(2));
+    };
+    inp._msg = 'Confira o WhatsApp: DDD e número precisam ser válidos.';
+  });
+
+  /* Estado e cidade: a cidade é escolhida da lista de municípios do estado */
+  var DB = null, dbP = null;
+  function loadDB() {
+    return dbP || (dbP = fetch('assets/data/cidades.json').then(function (r) { return r.json(); })
+      .then(function (j) { DB = j; }).catch(function () { DB = false; }));
+  }
+  function norm(v) { return v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  $$('[data-local]').forEach(function (box) {
+    var uf = $('select', box), city = $('[data-city]', box), out = $('input[type=hidden]', box);
+    var wrap = document.createElement('div'); wrap.className = 'sel ac';
+    var list = document.createElement('ul'); list.className = 'sel__list'; list.setAttribute('role', 'listbox');
+    city.parentNode.appendChild(wrap); wrap.appendChild(city); wrap.appendChild(list);
+    var act = -1;
+    function pool() { return DB && uf.value ? DB[uf.value] || [] : []; }
+    function exact() { var n = norm(city.value); return pool().filter(function (c) { return norm(c) === n; })[0]; }
+    function sync() { var c = exact(); out.value = uf.value && city.value.trim() ? (c || city.value.trim()) + '/' + uf.value : ''; }
+    function close() { wrap.classList.remove('open'); act = -1; }
+    function render() {
+      var n = norm(city.value), all = pool();
+      if (!n || !all.length) { close(); return; }
+      var a = all.filter(function (c) { return norm(c).indexOf(n) === 0; });
+      var b = all.filter(function (c) { return norm(c).indexOf(n) > 0; });
+      var m = a.concat(b).slice(0, 6);
+      if (!m.length || (m.length === 1 && m[0] === city.value)) { close(); return; }
+      list.innerHTML = '';
+      m.forEach(function (c) { var li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = c; list.appendChild(li); });
+      act = -1; closeAll(wrap); wrap.classList.add('open');
+    }
+    function pick(c) { city.value = c; close(); sync(); city.dispatchEvent(new Event('change', { bubbles: true })); }
+    uf.addEventListener('change', function () {
+      city.value = ''; close(); sync();
+      city.placeholder = uf.value ? 'Digite a cidade' : 'Escolha o estado primeiro';
+      loadDB();
+    });
+    city.addEventListener('focus', function () { loadDB().then(render); });
+    city.addEventListener('input', function () { sync(); render(); });
+    city.addEventListener('blur', function () { setTimeout(function () { var c = exact(); if (c) city.value = c; sync(); close(); }, 150); });
+    city.addEventListener('keydown', function (e) {
+      var items = $$('li', list);
+      if (!wrap.classList.contains('open') || !items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        act = (act + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items.forEach(function (li, i) { li.setAttribute('aria-selected', i === act); });
+      } else if (e.key === 'Enter') { e.preventDefault(); pick(items[Math.max(act, 0)].textContent); }
+      else if (e.key === 'Escape') close();
+    });
+    list.addEventListener('mousedown', function (e) { var li = e.target.closest('li'); if (li) { e.preventDefault(); pick(li.textContent); } });
+    city._check = function () { if (!uf.value) return false; return DB ? !!exact() : true; };
+    city._msg = 'Escolha o estado e uma cidade da lista.';
+  });
 
   /* Formulários em etapas */
   $$('form[data-wa]').forEach(function (form) {
@@ -175,7 +258,7 @@
       cur = i;
       steps.forEach(function (st, j) { st.hidden = j !== i; bar.children[j].classList.toggle('on', j <= i); });
       title.textContent = steps[i].dataset.title;
-      num.textContent = 'Etapa ' + (i + 1) + ' de ' + steps.length;
+      num.textContent = 'Etapa ' + (i + 1) + '/' + steps.length;
       back.hidden = i === 0;
       next.hidden = i === steps.length - 1;
       submit.hidden = i !== steps.length - 1;
@@ -190,7 +273,7 @@
         f.setAttribute('aria-invalid', invalid);
         if (invalid && !bad) bad = f;
       });
-      err.hidden = !bad;
+      setErr(err, bad);
       if (bad) focusOf(bad).focus();
       return !bad;
     }
@@ -206,6 +289,7 @@
       var fs = e.target.closest('fieldset.is-invalid');
       if (fs && fs.querySelector(':checked')) { fs.classList.remove('is-invalid'); fs.removeAttribute('aria-invalid'); }
       if (!e.target.value || !e.target.value.trim()) return;
+      if (e.target._check && !e.target._check()) return;
       e.target.classList.remove('is-invalid');
       e.target.removeAttribute('aria-invalid');
       if (!$('.is-invalid', form)) $('.form__err', form).hidden = true;
@@ -226,7 +310,7 @@
         f.setAttribute('aria-invalid', invalid);
         if (invalid && !bad) bad = f;
       });
-      err.hidden = !bad;
+      setErr(err, bad);
       if (bad) { if (form._goTo) { form._goTo(bad); err.hidden = false; } focusOf(bad).focus(); return; }
 
       var data = {}, order = [];
@@ -320,25 +404,64 @@
   }
   afterLoad(posterQueue);
 
-  /* Vídeos: tocam só na tela; se a rede travar, tentam de novo */
+  /* Vídeos: poucos tocando ao mesmo tempo.
+     No hero tocam 3 por vez (2 no celular) e em cada carrossel 1 por vez; os demais ficam
+     parados na capa e entram em rodízio quando o anterior termina. Fora da tela, tudo pausa. */
+  var TURN = 8000;
+  function groupOf(v) {
+    var c = v.closest('.mosaic, [data-carousel]') || v.parentNode;
+    if (!c._vg) c._vg = { vis: [], on: [], last: -1, all: $$('video[data-autoplay]', c),
+      max: c.classList.contains('mosaic') ? (window.innerWidth < 900 ? 2 : 3) : 1 };
+    return c._vg;
+  }
   function startVideo(v) {
-    v._want = true; setPoster(v);
+    var g = groupOf(v);
+    setPoster(v);
     var p = v.play(); if (p && p.catch) p.catch(function () {});
-    clearTimeout(v._t);
+    clearTimeout(v._t); clearTimeout(v._turn);
     v._t = setTimeout(function () {
-      if (!v._want || v.readyState >= 2) return;
+      if (g.on.indexOf(v) < 0 || v.readyState >= 2) return;
       v._tries = (v._tries || 0) + 1;
       if (v._tries <= 3) { v.load(); startVideo(v); }
     }, 5000);
+    v._turn = setTimeout(function () { if (g.vis.length > g.max) { release(v); fill(g); } }, TURN);
   }
-  function stopVideo(v) { v._want = false; clearTimeout(v._t); v.pause(); }
+  function release(v) {
+    var g = groupOf(v), i = g.on.indexOf(v);
+    if (i > -1) g.on.splice(i, 1);
+    clearTimeout(v._t); clearTimeout(v._turn); v.pause();
+  }
+  function fill(g) {
+    var n = g.all.length;
+    while (g.on.length < g.max) {
+      var cand = g.vis.filter(function (v) { return g.on.indexOf(v) < 0; });
+      if (!cand.length) break;
+      cand.sort(function (x, y) {
+        return (g.all.indexOf(x) - g.last - 1 + n) % n - (g.all.indexOf(y) - g.last - 1 + n) % n;
+      });
+      g.last = g.all.indexOf(cand[0]); g.on.push(cand[0]); startVideo(cand[0]);
+    }
+  }
   var vids = $$('video[data-autoplay]');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasIO) {
     vids.forEach(function (v) { setPoster(v); v.controls = true; });
   } else {
+    vids.forEach(function (v) {
+      v.loop = false;
+      v.addEventListener('ended', function () {
+        var g = groupOf(v);
+        if (g.vis.length <= g.max) { if (g.on.indexOf(v) > -1) startVideo(v); return; }
+        release(v); fill(g);
+      });
+    });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) startVideo(e.target); else stopVideo(e.target); });
-    }, { threshold: 0.4 });
+      entries.forEach(function (e) {
+        var v = e.target, g = groupOf(v), i = g.vis.indexOf(v);
+        if (e.isIntersecting) { if (i < 0) g.vis.push(v); }
+        else { if (i > -1) g.vis.splice(i, 1); release(v); }
+        fill(g);
+      });
+    }, { threshold: 0.5 });
     vids.forEach(function (v) { io.observe(v); });
   }
 
