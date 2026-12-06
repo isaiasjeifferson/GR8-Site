@@ -399,3 +399,4 @@ mark.lime{background:var(--lime)}
 .duo--sm .duo__main svg{width:15px;height:15px}
 .duo--sm .duo__alt{min-height:36px;padding:0 14px 0 12px;font-size:14px}
 @media(max-width:1000px){.header .duo__alt{display:none}}
+.mosaic .mc--b2 img{object-position:50% 62%}
