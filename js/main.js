@@ -296,6 +296,16 @@
   });
 
   /* Vídeos: só tocam quando aparecem na tela; respeita quem prefere menos movimento */
+  /* Capas dos vídeos: só baixam quando o vídeo está perto de aparecer */
+  var lazyPosters = $$('video[data-poster]');
+  function setPoster(v) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }
+  if ('IntersectionObserver' in window) {
+    var pio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } });
+    }, { rootMargin: '500px 400px' });
+    lazyPosters.forEach(function (v) { pio.observe(v); });
+  } else lazyPosters.forEach(setPoster);
+
   var vids = $$('video[data-autoplay]');
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     vids.forEach(function (v) { v.controls = true; });
