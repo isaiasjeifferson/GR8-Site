@@ -295,29 +295,60 @@
     update();
   });
 
-  /* Vídeos: só tocam quando aparecem na tela; respeita quem prefere menos movimento */
-  /* Capas dos vídeos: só baixam quando o vídeo está perto de aparecer */
-  var lazyPosters = $$('video[data-poster]');
-  function setPoster(v) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }
-  if ('IntersectionObserver' in window) {
+  /* Carregamento em etapas
+     1) hero: fotos, capas e vídeos do topo entram primeiro;
+     2) depois que a página abriu, as capas dos carrosséis entram em fila;
+     3) cada vídeo só é baixado quando aparece na tela. */
+  function setPoster(v) {
+    if (!v.hasAttribute('data-poster')) return;
+    v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster');
+  }
+  var hasIO = 'IntersectionObserver' in window;
+  if (hasIO) {
     var pio = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } });
-    }, { rootMargin: '500px 400px' });
-    lazyPosters.forEach(function (v) { pio.observe(v); });
-  } else lazyPosters.forEach(setPoster);
+    }, { rootMargin: '600px 400px' });
+    $$('video[data-poster]').forEach(function (v) { pio.observe(v); });
+  }
+  function posterQueue() {
+    var q = $$('video[data-poster]'), i = 0;
+    (function next() { if (i >= q.length) return; setPoster(q[i++]); setTimeout(next, 120); })();
+  }
+  function afterLoad(fn) {
+    if (document.readyState === 'complete') setTimeout(fn, 600);
+    else window.addEventListener('load', function () { setTimeout(fn, 600); });
+  }
+  afterLoad(posterQueue);
 
+  /* Vídeos: tocam só na tela; se a rede travar, tentam de novo */
+  function startVideo(v) {
+    v._want = true; setPoster(v);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    clearTimeout(v._t);
+    v._t = setTimeout(function () {
+      if (!v._want || v.readyState >= 2) return;
+      v._tries = (v._tries || 0) + 1;
+      if (v._tries <= 3) { v.load(); startVideo(v); }
+    }, 5000);
+  }
+  function stopVideo(v) { v._want = false; clearTimeout(v._t); v.pause(); }
   var vids = $$('video[data-autoplay]');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-    vids.forEach(function (v) { v.controls = true; });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !hasIO) {
+    vids.forEach(function (v) { setPoster(v); v.controls = true; });
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
-      });
+      entries.forEach(function (e) { if (e.isIntersecting) startVideo(e.target); else stopVideo(e.target); });
     }, { threshold: 0.4 });
     vids.forEach(function (v) { io.observe(v); });
   }
+
+  /* Foto que falhou ao carregar: tenta mais uma vez */
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG' || t._retry) return;
+    t._retry = 1;
+    setTimeout(function () { t.src = t.getAttribute('src'); }, 2000);
+  }, true);
 
   $('#ano').textContent = new Date().getFullYear();
 

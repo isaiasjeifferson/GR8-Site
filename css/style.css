@@ -394,3 +394,8 @@ mark.lime{background:var(--lime)}
 }
 @media(max-width:380px){.duo__main{padding:0 16px;font-size:15px}.duo__alt{padding:0 12px 0 10px;font-size:14px}}
 @media(min-width:901px){.mc--t2 figcaption{bottom:auto;top:10px}}
+.duo--sm{padding:3px}
+.duo--sm .duo__main{min-height:36px;padding:0 15px;font-size:14px;gap:7px}
+.duo--sm .duo__main svg{width:15px;height:15px}
+.duo--sm .duo__alt{min-height:36px;padding:0 14px 0 12px;font-size:14px}
+@media(max-width:1000px){.header .duo__alt{display:none}}
